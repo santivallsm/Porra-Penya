@@ -320,14 +320,14 @@ function render(){
   $('#tabs').hidden=!!(r.j||r.p);
   if(r.j){const J=jornades().find(x=>x.j===r.j);app.innerHTML=J?jornadaView(J):notFound();J&&J.ps.forEach(afterDetail);return}
   if(r.p){const p=S.porres.find(x=>x.id===r.p);app.innerHTML=p?backBtn()+`<div class="dhead">${metaLine(p)}<h2 class="dq">${esc(p.q)}</h2>${p.prize?`<span class="prize">Premi · ${esc(p.prize)}</span>`:''}</div>`+porraBody(p):notFound();p&&afterDetail(p);return}
-  app.innerHTML=`${jornades().some(J=>J.st==='open')?'':aliasBox()}<div class="grid"><section class="porrescol" ${S.tab==='rank'?'hidden':''}>${home()}</section><aside class="rankcol" ${S.tab==='porres'?'hidden':''}>${rankHtml()}${howto()}</aside></div>`}
+  app.innerHTML=`${jornades().some(J=>J.st==='open')?'':aliasBox()}<div class="grid"><section class="porrescol" ${S.tab==='rank'?'hidden':''}>${home()}</section><aside class="rankcol" ${S.tab==='porres'?'hidden':''}>${rankHtml()}${S.admin?juntaPanel():''}${howto()}</aside></div>`}
 const backBtn=()=>`<button class="back" data-go="home" type="button">← Totes les jornades</button>`;
 const notFound=()=>backBtn()+'<p>Aquesta porra ja no existeix.</p>';
 function metaLine(p){const st=stateOf(p);const n=betsFor(p).length;return `<div class="meta"><span class="pill ${st==='open'?'p-open':st==='done'?'p-done':'p-closed'}">${st==='open'?'Oberta':st==='done'?'Resolta':'Tancada'}</span><span>${TYPES[p.type]}</span><span>· tanca ${esc(fmtShort(p.deadline))}</span><span>· ${n} ${n===1?'aposta':'apostes'}</span></div>`}
 
 function aliasBox(){
   if(!S.me||!S.confirmedJ||S.jug[S.me])return '';
-  return `<form class="panel form" id="aliasForm" style="margin-bottom:22px"><h2>Benvingut a la porra de la penya</h2><p class="note" style="margin:0">Posa el nom amb què et coneixen a la penya. Sortirà a la classificació i al podi.</p><div class="row2"><input id="aliasIn" data-k="alias" maxlength="24" placeholder="El teu nom o malnom" value="${esc(S.drafts.alias??'')}" autocomplete="nickname"><button class="btn" type="submit">Entrar a jugar</button></div><div class="status err">${esc(S.status.alias||'')}</div></form>`}
+  return `<form class="panel form" id="aliasForm" style="margin-bottom:22px"><h2>Benvingut a la porra de la penya</h2><p class="note" style="margin:0">Posa el nom amb què et coneixen a la penya. Sortirà a la classificació i al podi.</p><div class="row2"><input id="aliasIn" data-k="alias" maxlength="24" placeholder="El teu nom o malnom" value="${esc(S.drafts.alias??'')}" autocomplete="nickname"><input data-k="code" maxlength="40" placeholder="Codi de la penya" value="${esc(S.drafts.code??'')}" autocomplete="off" autocapitalize="none"><button class="btn" type="submit">Entrar a jugar</button></div><div class="status err">${esc(S.status.alias||'')}</div></form>`}
 
 function modelBar(m,p){if(!m)return '';const w=Math.round(m.w*100),d=Math.round(m.d*100),l=100-w-d;
   return `<div class="mbar"><div class="tr" role="img" aria-label="Model: victòria ${w}%, empat ${d}%, derrota ${l}%"><i style="width:${w}%;background:var(--sky)"></i><i style="width:${d}%;background:var(--line)"></i><i style="width:${l}%;background:var(--red)"></i></div><div class="lg"><span>Guanya el Sabadell <b>${w}%</b></span><span>Empat <b>${d}%</b></span><span>Perd <b>${l}%</b></span></div><div class="note" style="margin:0">Segons el model del simulador · marcador més probable ${esc(m.top.replace('-',' – '))}</div></div>`}
@@ -346,7 +346,7 @@ function home(){
 function heroCard(J){const m=J.main;const st=stateOf(m);const mb=myBet(m);const id=esc(m.id);let body;
   if(st!=='open')body=`<div class="locked">${LOCK}<b style="font-size:20px">Apostes tancades</b>${m.kickoff?`<span>El partit comença ${esc(fmtDate(m.kickoff))}</span>`:''}${mb?`<span>La teva porra: <b>${esc(fmtPick(m,mb.pick))}</b></span>`:''}</div>`;
   else if(!S.me)body=`<p style="text-align:center">Obre la porra amb la sessió iniciada per apostar.</p>`;
-  else if(!S.jug[S.me])body=S.confirmedJ?`<form class="form" id="aliasForm"><label>Primer, com et diuen a la penya?<input data-k="alias" maxlength="24" placeholder="El teu nom o malnom" value="${esc(S.drafts.alias??'')}" autocomplete="nickname"></label><button class="btn go" type="submit">Entrar a jugar</button><div class="status err">${esc(S.status.alias||'')}</div></form>`:'<p style="text-align:center">Carregant…</p>';
+  else if(!S.jug[S.me])body=S.confirmedJ?`<form class="form" id="aliasForm"><label>Primer, com et diuen a la penya?<input data-k="alias" maxlength="24" placeholder="El teu nom o malnom" value="${esc(S.drafts.alias??'')}" autocomplete="nickname"></label><label>Codi de la penya <span style="font-weight:500">(te'l dona la junta)</span><input data-k="code" maxlength="40" placeholder="Codi de la penya" value="${esc(S.drafts.code??'')}" autocomplete="off" autocapitalize="none"></label><button class="btn go" type="submit">Entrar a jugar</button><div class="status err">${esc(S.status.alias||'')}</div></form>`:'<p style="text-align:center">Carregant…</p>';
   else{const k='bet_'+m.id;let d=S.drafts[k];if(d==null){d=mb?{...mb.pick}:{a:0,b:0};S.drafts[k]=d}const stt=S.status[k];
     const side=i=>`<div class="side">${kit(i?m.away:m.home)}<span>${esc(m.teams[i])}</span><div class="stepper"><button type="button" data-pid="${id}" data-step="${i?'b':'a'}" data-d="-1" aria-label="Menys">−</button><output class="big">${i?d.b:d.a}</output><button type="button" data-pid="${id}" data-step="${i?'b':'a'}" data-d="1" aria-label="Més">+</button></div></div>`;
     body=`<div class="hbet">${side(0)}<span class="dash" style="padding-top:34px">–</span>${side(1)}</div><div class="actions" style="justify-content:center"><button class="btn go" type="button" data-pid="${id}" data-save="1">${mb?'Desar el canvi':'Apostar'}</button></div><div class="status ${stt&&stt.ok?'ok':'err'}" style="text-align:center">${esc(stt?stt.t:'')}</div>`}
@@ -461,6 +461,7 @@ document.addEventListener('click',async e=>{
   const t=e.target.closest('button');if(!t)return;
   if(t.id==='juntaBtn')return (S.admin||S.email)?S.juntaOut&&S.juntaOut():S.juntaIn&&S.juntaIn();
   if(t.id==='seedBtn')return seedCalendar();
+  if(t.id==='saveCode')return saveCode();
   if(t.dataset.tab){S.tab=t.dataset.tab;return render()}
   if(t.id==='newBtn')return openSheet();
   if(t.hasAttribute('data-close')){F=null;return drawSheet()}
@@ -487,7 +488,8 @@ document.addEventListener('input',e=>{const el=e.target;
   if(el.dataset.k)S.drafts[el.dataset.k]=el.value});
 document.addEventListener('submit',async e=>{e.preventDefault();
   if(e.target.id==='newForm')return createPorra();
-  if(e.target.id==='aliasForm'){const a=(S.drafts.alias||'').trim();if(!a){S.status.alias='Escriu el teu nom.';return render()}
+  if(e.target.id==='aliasForm'){const a=(S.drafts.alias||'').trim();const c=(S.drafts.code||'').trim();if(!a){S.status.alias='Escriu el teu nom.';return render()}if(!c&&!S.admin){S.status.alias='Escriu el codi de la penya.';return render()}
+    if(!S.admin){try{await S.db.doc('acces/'+S.me).set({code:c})}catch(err){S.status.alias=err&&err.code==='permission-denied'?'El codi de la penya no és correcte. Demana\'l a la junta.':'No s\'ha pogut comprovar el codi. Torna-ho a provar.';return render()}}
     try{await S.db.doc('jugadors/'+S.me).set({alias:a.slice(0,24),bets:{}});S.status.alias=''}catch(err){S.status.alias='No s\'ha pogut desar. Potser només tens permís per mirar.'}render()}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&F){F=null;drawSheet()}});
 addEventListener('hashchange',()=>{window.scrollTo(0,0);render()});
@@ -503,13 +505,20 @@ async function resolve(p){const k='res_'+p.id;let d=S.drafts[k];
   if((p.type==='choice'||p.type==='split')&&d==null){S.status[k]='Tria l\'opció correcta.';return render()}
   try{await S.db.doc('porres/'+p.id).update({result:d,resolvedAt:now()});S.status[k]=''}catch(err){S.status[k]='No s\'ha pogut desar.';render()}}
 
+function juntaPanel(){const v=S.drafts.pcode??S.pcode??'';
+  return `<div class="panel form" style="margin-top:22px;border:2px solid #2a3796"><h2 style="font-size:20px;margin:0">Junta · codi de la penya</h2>
+  <p class="note" style="margin:0">${S.pcode?'Codi actual: <b>'+esc(S.pcode)+'</b>. Només el pot veure la junta. Qui ja juga no l\'ha de tornar a posar si el canvies.':S.pcodeLoaded?'<b style="color:var(--miss)">Encara no hi ha codi: ningú nou s\'hi pot apuntar fins que en posis un.</b>':'Carregant…'}</p>
+  <div class="row2"><input data-k="pcode" maxlength="40" value="${esc(v)}" placeholder="Per exemple: arlequinat27" autocomplete="off" autocapitalize="none"><button class="btn" type="button" id="saveCode">Desar el codi</button></div><div class="status ${S.status.pcodeOk?'ok':'err'}">${esc(S.status.pcode||'')}</div></div>`}
+async function loadCode(){try{const d=await S.db.doc('config/acces').get();S.pcode=d.exists?(d.data().code||''):'';}catch(e){S.pcode=''}S.pcodeLoaded=true;safeRender()}
+async function saveCode(){const c=(S.drafts.pcode||'').trim();if(c.length<4){S.status.pcode='El codi ha de tenir almenys 4 caràcters.';S.status.pcodeOk=false;return render()}
+  try{await S.db.doc('config/acces').set({code:c});S.pcode=c;delete S.drafts.pcode;S.status.pcode='Codi desat.';S.status.pcodeOk=true}catch(e){S.status.pcode='No s\'ha pogut desar ('+(e&&e.code||'error')+').';S.status.pcodeOk=false}render()}
 async function seedCalendar(){if(!S.admin||S.seeding)return;S.seeding=true;S.status.seed='';render();
   try{for(const [id,d0] of SEED){const {colors,...d}=d0;await S.db.doc('porres/'+id).set(d)}}catch(e){S.status.seed='No s\'ha pogut carregar ('+(e&&e.code||'error')+'). Compte: '+(S.email||'cap')+'.';}S.seeding=false;render()}
 
 /* ---------- boot ---------- */
 render();
 setInterval(safeRender,15000);
-function adapter(F,fs){const ref=p=>F.doc(fs,p);const dr=p=>({set:d=>F.setDoc(ref(p),d),update:d=>F.updateDoc(ref(p),d),delete:()=>F.deleteDoc(ref(p))});
+function adapter(F,fs){const ref=p=>F.doc(fs,p);const dr=p=>({get:()=>F.getDoc(ref(p)).then(d=>({exists:d.exists(),data:()=>d.data()})),set:d=>F.setDoc(ref(p),d),update:d=>F.updateDoc(ref(p),d),delete:()=>F.deleteDoc(ref(p))});
   return {doc:dr,collection:c=>({doc:id=>dr(c+'/'+id),onSnapshot:(n,e)=>F.onSnapshot(F.collection(fs,c),{includeMetadataChanges:false},s=>n({docs:s.docs.map(d=>({id:d.id,data:()=>d.data()})),metadata:{fromCache:s.metadata.fromCache}}),e)})}}
 function subscribe(db,timer){
   db.collection('porres').onSnapshot(s=>{S.porres=s.docs.map(d=>({id:d.id,...d.data()}));S.loadedP=true;clearTimeout(timer);safeRender()},()=>{clearTimeout(timer);S.loadedP=true;safeRender()});
@@ -521,7 +530,7 @@ function subscribe(db,timer){
     const [A0,A,F]=await Promise.all([import(FB+'firebase-app.js'),import(FB+'firebase-auth.js'),import(FB+'firebase-firestore.js')]);
     const app=A0.initializeApp(FIREBASE_CONFIG);const auth=A.getAuth(app);const fs=F.getFirestore(app);
     S.db=adapter(F,fs);let subscribed=false;
-    const apply=async u=>{S.me=u.uid;S.email=u.email||'';S.admin=!!u.email&&u.email.toLowerCase()===ADMIN_EMAIL.toLowerCase();if(!subscribed){subscribed=true;subscribe(S.db,timer)}safeRender()};
+    const apply=async u=>{S.me=u.uid;S.email=u.email||'';S.admin=!!u.email&&u.email.toLowerCase()===ADMIN_EMAIL.toLowerCase();if(S.admin)loadCode();if(!subscribed){subscribed=true;subscribe(S.db,timer)}safeRender()};
     A.onAuthStateChanged(auth,u=>{if(!u){A.signInAnonymously(auth).catch(()=>{S.offline=true;render()});return}apply(u)});
     const prov=new A.GoogleAuthProvider();
     S.juntaIn=async()=>{S.juntaMsg='';try{const cu=auth.currentUser;
