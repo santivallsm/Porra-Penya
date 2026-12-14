@@ -1,0 +1,541 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Porra de la Penya</title>
+<meta name="description" content="La porra de la Penya Arlequinada Jordi Bransuela: endevina el marcador de cada partit del CE Sabadell.">
+<meta property="og:title" content="Porra de la Penya">
+<meta property="og:description" content="Endevina el marcador de cada partit del CE Sabadell. Penya Arlequinada Jordi Bransuela.">
+<meta property="og:image" content="https://santivallsm.github.io/porra-penya/thumb.jpg">
+<meta property="og:url" content="https://santivallsm.github.io/porra-penya/">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#5ac5e5">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="logo.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+body{margin:0}[hidden]{display:none!important}img{max-width:100%}
+/* VOICE everyday, among supporters: the penya's own matchday pool, proud and warm
+   IDEA the penya's badge come to life: sky-blue field, the blue-and-white quarters, a strip of senyera at the foot
+   PICTURE the next match card: two crests, the model's 1X2 bar, countdown and the WhatsApp button
+   COLOUR penya sky blue #5ac5e5 dominant, badge navy #2a3796 for ink and buttons, senyera yellow and red as accents
+   TYPE Rubik 800-900 display + Rubik text
+   LAYOUT laptop: sky band with badge; next match + calendar 2fr, classificació 1fr; phone: band, tabs, next match first */
+:root{color-scheme:light dark;--bg:light-dark(#def3fb,#0a1a38);--ink:light-dark(#0d1d48,#eaf3ff);--muted:light-dark(#40567e,#a5b5d8);--line:light-dark(#b6e1f2,#27426e);--panel:light-dark(#ffffff,#10244a);--card:light-dark(#ffffff,#13294f);--sky:#5ac5e5;--skySoft:light-dark(#dff3fa,#14385a);--skyInk:#0a2547;--navy:light-dark(#2a3796,#9fb0ff);--btn:#2a3796;--btnInk:#ffffff;--yel:#fcd116;--yelInk:#2b2200;--red:#d8261c;--hit:light-dark(#0e8a4a,#53d68f);--miss:light-dark(#c0322a,#ff8478)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:inherit}
+.pad{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+.band{background:var(--sky);color:var(--skyInk);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 18px);position:relative;overflow:hidden}
+.band::before{content:"";position:absolute;right:-70px;top:-70px;width:300px;height:300px;border-radius:50%;background:conic-gradient(#2a3796 0 25%,#fff 0 50%,#2a3796 0 75%,#fff 0);opacity:.13}
+.senyera{height:9px;background:repeating-linear-gradient(90deg,var(--yel) 0 16px,var(--red) 16px 26px)}
+.top{display:flex;align-items:center;gap:16px;flex-wrap:wrap;position:relative;z-index:1;padding-bottom:16px}
+.logo{width:84px;height:84px;border-radius:50%;flex:none;box-shadow:0 0 0 4px #fff}
+.brand{flex:1 1 220px}
+h1{font:900 clamp(30px,5.5vw,46px)/1 Rubik,sans-serif;letter-spacing:-.02em;margin:0}
+.sub{margin:4px 0 0;font-weight:600}
+.me{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.chip{background:rgba(255,255,255,.55);border-radius:99px;padding:8px 14px;font-weight:700;white-space:nowrap}
+.btn{border:0;border-radius:12px;padding:12px 18px;font-weight:700;cursor:pointer;min-height:44px;background:var(--btn);color:var(--btnInk);display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+.btn:hover{filter:brightness(1.08)}.btn:active{transform:translateY(1px)}
+.btn:focus-visible,.opt:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.row:focus-visible,.ticket:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.btn.white{background:#fff;color:#2a3796}
+.btn.wa{background:#1fa855;color:#fff}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn.danger{background:transparent;color:var(--miss);border:1.5px solid currentColor}
+.btn.small{padding:8px 12px;min-height:38px;font-size:14px}
+.tabs{display:flex;gap:6px;position:relative;z-index:1}
+.tab{background:rgba(255,255,255,.35);color:var(--skyInk);border:0;border-radius:10px 10px 0 0;padding:10px 16px;font-weight:800;cursor:pointer}
+.tab[aria-selected=true]{background:var(--bg);color:var(--ink)}
+main{padding-block:24px 60px}
+.grid{display:grid;gap:28px}
+@media(min-width:960px){.grid{grid-template-columns:minmax(0,1.9fr) minmax(0,1fr)}.tabs{display:none}.rankcol{display:block!important}.porrescol{display:block!important}}
+h2{font:800 26px/1.1 Rubik,sans-serif;margin:0 0 12px;letter-spacing:-.01em}
+h3{font:800 15px/1.2 Rubik,sans-serif;color:var(--navy);margin:28px 0 10px;text-transform:none}
+.hero{border-radius:24px;background:var(--sky);color:var(--skyInk);overflow:hidden;position:relative;box-shadow:0 10px 30px rgba(20,90,130,.18)}
+.hero::after{content:"";position:absolute;right:-60px;bottom:-60px;width:220px;height:220px;border-radius:50%;background:conic-gradient(#2a3796 0 25%,#fff 0 50%,#2a3796 0 75%,#fff 0);opacity:.12;pointer-events:none}
+.hero .hd{background:#2a3796;color:#fff;padding:10px 18px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-weight:800}
+.hero .bd{position:relative;z-index:1}
+.hero .vs,.hero .cdl,.hero .mbar .lg,.hero .note{color:rgba(10,37,71,.78)}
+.hero .mbar .lg b{color:var(--skyInk)}
+.hero .st{background:#fff;color:var(--skyInk)}
+.hero .st.ok{border-color:#0e8a4a;color:#0e8a4a}.hero .st.no{border-color:var(--red);color:#b3261e}
+.hero .bd{padding:18px;display:grid;gap:16px}
+.match{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:10px;text-align:center}
+.side{display:grid;justify-items:center;gap:8px;font-weight:800;line-height:1.15;overflow-wrap:anywhere}
+.crest{width:64px;height:64px;border-radius:50%;border:3px solid var(--ink);flex:none}
+.crest.sm{width:30px;height:30px;border-width:2px}
+.kit{width:96px;height:96px;flex:none;filter:drop-shadow(0 4px 6px rgba(10,37,71,.25))}
+.kit.sm{width:38px;height:38px;filter:drop-shadow(0 1px 2px rgba(10,37,71,.25))}
+.kit.md{width:80px;height:80px}
+.vs{font:900 22px/1 Rubik;color:var(--muted)}
+.mbar{display:grid;gap:6px}
+.mbar .tr{display:flex;height:16px;border-radius:99px;overflow:hidden;box-shadow:0 0 0 2px #fff}
+.mbar .tr i{display:block;height:100%}
+.mbar .lg{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--muted);flex-wrap:wrap}
+.mbar .lg b{color:var(--ink)}
+.status-row{display:flex;gap:8px;flex-wrap:wrap}
+.st{font-size:14px;font-weight:700;border-radius:99px;padding:4px 12px;border:1.5px solid var(--line);background:var(--card)}
+.st.ok{border-color:var(--hit);color:var(--hit)}.st.no{border-color:var(--red);color:var(--miss)}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+.cd{font:900 34px/1 Rubik;white-space:nowrap}.cdl{font-size:13px;color:var(--muted)}
+.rows{display:grid;gap:8px}
+.row{display:grid;grid-template-columns:46px 38px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 12px 10px 10px;border:1.5px solid var(--line);border-radius:16px;background:var(--card);text-align:left;cursor:pointer;width:100%}
+.row:hover{border-color:var(--sky);box-shadow:0 0 0 3px color-mix(in srgb,var(--sky) 35%,transparent)}
+.row .jn{font:900 16px/1 Rubik;color:var(--skyInk);background:var(--sky);border-radius:12px;height:40px;display:grid;place-items:center}
+.row .rv{font-weight:700;overflow-wrap:anywhere}
+.row .rv small{display:block;font-weight:500;color:var(--muted);font-size:13px}
+.row .rt{font-weight:800;white-space:nowrap;text-align:right;font-size:15px}
+.row .rt small{display:block;font-weight:600;color:var(--muted);font-size:12px}
+.done-ok{color:var(--hit)}.pend{color:var(--muted)}
+details.more summary{cursor:pointer;font-weight:700;color:var(--navy);padding:12px 6px;list-style:none}
+details.more summary::-webkit-details-marker{display:none}
+.tickets{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr))}
+.ticket{display:grid;gap:8px;background:var(--card);border:1.5px solid var(--line);border-radius:16px;cursor:pointer;text-align:left;padding:14px 16px}
+.ticket:hover{border-color:var(--sky)}
+.q{font:700 18px/1.2 Rubik,sans-serif;margin:0}
+.meta{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:13px;color:var(--muted)}
+.pill{border-radius:99px;padding:2px 10px;font-weight:700;font-size:13px;white-space:nowrap}
+.p-open{background:var(--skySoft);color:var(--navy)}.p-closed{border:1px solid var(--line);color:var(--muted)}.p-done{background:var(--yel);color:var(--yelInk)}
+.panel{background:var(--panel);border:1.5px solid var(--line);border-radius:18px;padding:18px}
+.rankhd{background:#2a3796;color:#fff;border-radius:16px;padding:12px 16px;margin-bottom:10px;font:800 20px/1.1 Rubik}
+.rank{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.rank li{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 12px;background:var(--card);border:1.5px solid var(--line);border-radius:12px}
+.rank li.mine{border-color:var(--sky);background:var(--sky);color:var(--skyInk)}
+.rank li:first-child{border-color:#2a3796;border-width:2px}
+.pos{font:900 22px/1 Rubik;color:var(--muted);text-align:center}
+.rank li:nth-child(1) .pos{color:#c79a00}
+.who{font-weight:700;overflow-wrap:anywhere}
+.badges{display:flex;gap:4px;flex-wrap:wrap;margin-top:3px}
+.bdg{font-size:12px;font-weight:700;padding:1px 8px;border-radius:99px;background:var(--skySoft);color:var(--navy);white-space:nowrap}
+.bdg.gold{background:var(--yel);color:var(--yelInk)}.bdg.green{background:color-mix(in srgb,var(--hit) 18%,transparent);color:var(--hit)}.bdg.red{background:var(--red);color:#fff}
+.pts{font:900 24px/1 Rubik;white-space:nowrap}.pts small{font:600 12px Rubik;color:var(--muted)}
+.back{background:none;border:0;color:var(--navy);font-weight:700;cursor:pointer;padding:8px 0;min-height:44px}
+.dhead{display:grid;gap:12px;margin-bottom:20px}
+.dq{font:900 clamp(28px,5vw,40px)/1.05 Rubik,sans-serif;margin:0;letter-spacing:-.02em}
+.prize{display:inline-flex;gap:8px;align-items:center;background:var(--yel);color:var(--yelInk);font-weight:700;border-radius:12px;padding:6px 12px;width:fit-content}
+.block{background:var(--panel);border-top:8px solid var(--sky);border-radius:20px;padding:18px;margin-top:22px}
+.dgrid{display:grid;gap:22px}
+@media(min-width:900px){.dgrid{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}}
+.score{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}
+.team{display:grid;gap:8px;justify-items:center;text-align:center;min-width:110px}
+.team span{font-weight:700;overflow-wrap:anywhere}
+.stepper{display:flex;align-items:center;gap:6px}
+.stepper button{width:44px;height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);font-size:22px;font-weight:700;cursor:pointer}
+.big{font:900 54px/1 Rubik;width:62px;text-align:center;font-variant-numeric:tabular-nums}
+.dash{font:900 36px/1 Rubik;color:var(--muted)}
+.opts{display:grid;gap:8px}
+.opt{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 16px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);font-weight:700;cursor:pointer;text-align:left;min-height:52px}
+.opt[aria-pressed=true]{border-color:var(--navy);background:var(--skySoft);color:var(--navy)}
+.split{display:grid;gap:8px}
+.srow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:8px 8px 8px 14px}
+.srow .stepper button{width:40px;height:40px;font-size:18px}
+.srow output{font:900 24px/1 Rubik;width:44px;text-align:center}
+.stack{display:flex;height:14px;border-radius:99px;overflow:hidden;background:var(--line);margin:6px 0}
+.stack i{display:block;height:100%}
+.left{font-weight:700;font-size:14px}.left.bad{color:var(--miss)}.left.ok{color:var(--hit)}
+label{display:grid;gap:6px;font-weight:600;font-size:14px}
+input,select,textarea{font-size:16px;padding:11px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);width:100%}
+textarea{min-height:96px;resize:vertical}
+.row2{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr))}
+.form{display:grid;gap:14px}
+.note{font-size:14px;color:var(--muted)}
+.ok{color:var(--hit)}.err{color:var(--miss)}
+.bars{display:grid;gap:8px}
+.bar{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 3.2em;gap:10px;align-items:center;font-size:14px}
+.bar .lab{font-weight:700;overflow-wrap:anywhere}
+.bar .trk{height:22px;background:var(--panel);border-radius:6px;overflow:hidden;border:1px solid var(--line)}
+.bar .fill{height:100%;background:var(--sky);border-radius:6px}
+.bar.win .fill{background:var(--yel)}
+.bar .v{text-align:right;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.strip{position:relative;height:64px;margin:10px 8px 26px;border-bottom:2px solid var(--line)}
+.dot{position:absolute;bottom:-7px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--navy);opacity:.8}
+.mark{position:absolute;bottom:-2px;top:0;width:3px;margin-left:-1.5px;background:var(--red)}
+.mark span{position:absolute;top:-4px;left:6px;font-weight:800;font-size:13px;white-space:nowrap;background:var(--yel);color:var(--yelInk);border-radius:6px;padding:0 6px}
+.axis{position:absolute;bottom:-24px;font-size:13px;color:var(--muted)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line)}
+th{font-size:13px;color:var(--muted);font-weight:600}
+td.n{text-align:right;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.podium{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:end;gap:8px;height:230px;padding-top:10px;overflow:hidden}
+.step{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px;text-align:center}
+.step .nm{font-weight:700;font-size:15px;overflow-wrap:anywhere;line-height:1.15}
+.step .blk{width:100%;border-radius:12px 12px 0 0;background:var(--sky);color:var(--skyInk);display:flex;flex-direction:column;align-items:center;padding-top:10px;font:900 32px/1 Rubik}
+.step .blk small{font:600 13px Rubik;opacity:.85}
+.step.g1 .blk{background:var(--yel);color:var(--yelInk);height:150px;box-shadow:inset 0 -10px 0 var(--red)}.step.g2 .blk{height:110px}.step.g3 .blk{height:80px;background:var(--skySoft);color:var(--ink)}
+.conf{position:absolute;top:-12px;width:8px;height:14px;border-radius:2px;animation:fall 2.4s ease-in forwards;pointer-events:none}
+@keyframes fall{to{transform:translateY(260px) rotate(540deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){.conf{display:none}}
+.block .panel{background:var(--bg);border-color:transparent}
+@media(max-width:520px){.block{padding:14px}.block .panel{padding:14px}.score{flex-wrap:nowrap;gap:4px}.team{min-width:0}.stepper{gap:4px}.stepper button{width:36px;height:36px;font-size:19px}.big{font-size:42px;width:44px}.dash{font-size:26px}}
+.result{font:900 48px/1 Rubik}
+.lock{display:inline-flex;align-items:center;gap:6px;font-weight:800}
+.lock svg{width:17px;height:17px;flex:none}
+.locked{display:grid;justify-items:center;gap:6px;text-align:center;padding:18px;border-radius:18px;background:rgba(255,255,255,.6);color:var(--skyInk)}
+.locked svg{width:54px;height:54px}
+.lockbar{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:16px;background:#2a3796;color:#fff;margin-bottom:6px}
+.lockbar svg{width:34px;height:34px;flex:none}
+.hero h2.cta{font:900 clamp(36px,8vw,52px)/1 Rubik;margin:0;color:var(--skyInk);letter-spacing:-.02em;text-align:center}
+.hbet{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:start;gap:8px;text-align:center}
+.hbet .side{gap:6px}
+.hero .stepper button{background:#fff;border-color:#fff;color:#0a2547}
+.hero .big{color:var(--skyInk)}
+.hero .btn.go{background:#2a3796;color:#fff;font-size:19px;padding:14px 30px}
+.hero input{background:#fff;color:#0d1d48;border-color:#fff}
+.hero .status.ok{color:#0b6b39}.hero .status.err{color:#a11d16}
+.kickform{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:end;background:rgba(255,255,255,.45);padding:12px;border-radius:14px}
+@media(max-width:520px){.hbet .kit{width:70px;height:70px}.hero .stepper button{width:38px;height:38px}.hero .big{font-size:44px;width:46px}}.result.txt{font-size:30px;line-height:1.1}
+.sheet{position:fixed;inset:0;background:rgba(5,15,40,.55);display:flex;align-items:flex-end;justify-content:center;z-index:20}
+.sheet>div{background:var(--bg);width:min(640px,100%);max-height:92svh;overflow:auto;border-radius:20px 20px 0 0;padding:20px max(16px,env(safe-area-inset-left,0px)) calc(24px + env(safe-area-inset-bottom,0px))}
+@media(min-width:700px){.sheet{align-items:center}.sheet>div{border-radius:20px}}
+.seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+@media(min-width:560px){.seg{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.seg button{padding:10px 8px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);font-weight:700;cursor:pointer;font-size:14px}
+.seg button[aria-pressed=true]{border-color:var(--navy);background:var(--skySoft);color:var(--navy)}
+.who-bet{display:flex;flex-wrap:wrap;gap:6px}
+.who-bet span{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:3px 10px;font-size:14px;font-weight:600}
+.status{min-height:22px;font-size:14px;font-weight:600}
+.howto ol{margin:0;padding-left:20px;display:grid;gap:4px;font-size:15px}
+.empty{text-align:center;padding:30px 16px}
+.foot{padding-block:10px 40px;font-size:14px;color:var(--muted)}
+.foot .wrap{display:flex;gap:10px 16px;flex-wrap:wrap;align-items:center;border-top:1.5px solid var(--line);padding-top:16px}
+.linkbtn{background:none;border:0;color:var(--navy);font-weight:700;cursor:pointer;padding:8px 0;min-height:44px;text-decoration:underline}
+</style>
+</head>
+<body>
+
+
+<div class="band pad">
+  <div class="wrap">
+    <div class="top">
+      <img class="logo" src="logo.png" alt="Escut de la Penya Arlequinada Jordi Bransuela">
+      <div class="brand"><h1>Porra de la Penya</h1><p class="sub">Penya Arlequinada Jordi Bransuela · temporada 2026-27</p></div>
+      <div class="me"><span class="chip" id="meChip" hidden></span><button class="btn white" id="newBtn" type="button">+ Nova porra</button></div>
+    </div>
+    <div class="tabs" role="tablist" id="tabs">
+      <button class="tab" role="tab" aria-selected="true" data-tab="porres" type="button">Jornades</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="rank" type="button">Classificació</button>
+    </div>
+  </div>
+</div>
+<div class="senyera" aria-hidden="true"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><clipPath id="jsy"><path d="M13 3 L17 2 Q20 6 23 2 L27 3 L38 10 L34 18 L30 15.5 L30 38 L10 38 L10 15.5 L6 18 L2 10 Z"/></clipPath></defs></svg>
+<main class="pad"><div class="wrap" id="app"><p class="note">Carregant la porra…</p></div></main>
+<div id="sheetHost"></div>
+<footer class="pad foot"><div class="wrap"><span>Porra de la Penya · Penya Arlequinada Jordi Bransuela</span><button class="linkbtn" id="juntaBtn" type="button">Accés de la junta</button><span id="juntaMsg" class="note"></span></div></footer>
+
+<script>
+{
+const APP_URL='https://santivallsm.github.io/porra-penya/';
+/* ====== CONFIGURACIÓ: s'omple amb les dades del projecte de Firebase ====== */
+const FIREBASE_CONFIG={apiKey:"AIzaSyCvc63gNAZjCuS3ADhZvTs1ofFSFYeE9EI",authDomain:"porra-penya.firebaseapp.com",projectId:"porra-penya",storageBucket:"porra-penya.firebasestorage.app",messagingSenderId:"919912670741",appId:"1:919912670741:web:b31e6dffba40498a9cd01c"};
+const ADMIN_EMAIL='posa-aqui@gmail.com';
+const FB='https://www.gstatic.com/firebasejs/10.12.2/';
+const SEED=[["j19-marcador", {"j": 19, "when": "19-21 de desembre", "home": "SAB", "away": "LPA", "deadline": 1797620400000, "prize": "", "creator": null, "result": null, "createdAt": 1797240000019, "type": "score", "q": "CE Sabadell – UD Las Palmas", "teams": ["CE Sabadell", "UD Las Palmas"], "colors": [["#1c4ba0", "#ffffff"], ["#ffe500", "#0055a4"]], "model": {"w": 0.43, "d": 0.282, "l": 0.288, "top": "1-1", "xg": [1.32, 1.02]}}], ["j20-marcador", {"j": 20, "when": "cap de setmana del 3 de gener", "home": "GIR", "away": "SAB", "deadline": 1798830000000, "prize": "", "creator": null, "result": null, "createdAt": 1797240000020, "type": "score", "q": "Girona FC – CE Sabadell", "teams": ["Girona FC", "CE Sabadell"], "colors": [["#ce1126", "#ffffff"], ["#1c4ba0", "#ffffff"]], "model": {"w": 0.222, "d": 0.265, "l": 0.513, "top": "1-0", "xg": [1.51, 0.9]}}], ["j21-marcador", {"j": 21, "when": "cap de setmana del 10 de gener", "home": "SAB", "away": "VLL", "deadline": 1799434800000, "prize": "", "creator": null, "result": null, "createdAt": 1797240000021, "type": "score", "q": "CE Sabadell – Real Valladolid", "teams": ["CE Sabadell", "Real Valladolid"], "colors": [["#1c4ba0", "#ffffff"], ["#5b2b82", "#ffffff"]], "model": {"w": 0.441, "d": 0.284, "l": 0.274, "top": "1-1", "xg": [1.32, 0.98]}}], ["j22-marcador", {"j": 22, "when": "cap de setmana del 17 de gener", "home": "COR", "away": "SAB", "deadline": 1800039600000, "prize": "", "creator": null, "result": null, "createdAt": 1797240000022, "type": "score", "q": "Córdoba CF – CE Sabadell", "teams": ["Córdoba CF", "CE Sabadell"], "colors": [["#007a3d", "#ffffff"], ["#1c4ba0", "#ffffff"]], "model": {"w": 0.256, "d": 0.26, "l": 0.484, "top": "1-1", "xg": [1.54, 1.05]}}], ["j23-marcador", {"j": 23, "when": "cap de setmana del 24 de gener", "home": "SAB", "away": "CEU", "deadline": 1800644400000, "prize": "", "creator": null, "result": null, "createdAt": 1797240000023, "type": "score", "q": "CE Sabadell – AD Ceuta FC", "teams": ["CE Sabadell", "AD Ceuta FC"], "colors": [["#1c4ba0", "#ffffff"], ["#ffffff", "#111111"]], "model": {"w": 0.546, "d": 0.255, "l": 0.199, "top": "1-0", "xg": [1.6, 0.86]}}], ["j24-marcador", {"j": 24, "when": "cap de setmana del 31 de gener", "home": "GRA", "away": "SAB", "deadline": 1801249200000, "prize": "", "creator": null, "result": null, "createdAt": 1797240000024, "type": "score", "q": "Granada CF – CE Sabadell", "teams": ["Granada CF", "CE Sabadell"], "colors": [["#c8102e", "#ffffff"], ["#1c4ba0", "#ffffff"]], "model": {"w": 0.276, "d": 0.289, "l": 0.435, "top": "1-0", "xg": [1.28, 0.96]}}], ["j25-marcador", {"j": 25, "when": "cap de setmana del 7 de febrer", "home": "SAB", "away": "BUR", "deadline": 1801854000000, "prize": "", "creator": null, "result": null, "createdAt": 1797240000025, "type": "score", "q": "CE Sabadell – Burgos CF", "teams": ["CE Sabadell", "Burgos CF"], "colors": [["#1c4ba0", "#ffffff"], ["#ffffff", "#111111"]], "model": {"w": 0.431, "d": 0.3, "l": 0.269, "top": "1-0", "xg": [1.2, 0.89]}}], ["j26-marcador", {"j": 26, "when": "cap de setmana del 14 de febrer", "home": "OVI", "away": "SAB", "deadline": 1802458800000, "prize": "", "creator": null, "result": null, "createdAt": 1797240000026, "type": "score", "q": "Real Oviedo – CE Sabadell", "teams": ["Real Oviedo", "CE Sabadell"], "colors": [["#0047ab", "#ffffff"], ["#1c4ba0", "#ffffff"]], "model": {"w": 0.266, "d": 0.288, "l": 0.447, "top": "1-0", "xg": [1.3, 0.93]}}], ["j27-marcador", {"j": 27, "when": "cap de setmana del 21 de febrer", "home": "SAB", "away": "ELD", "deadline": 1803063600000, "prize": "", "creator": null, "result": null, "createdAt": 1797240000027, "type": "score", "q": "CE Sabadell – CD Eldense", "teams": ["CE Sabadell", "CD Eldense"], "colors": [["#1c4ba0", "#ffffff"], ["#00539f", "#c8102e"]], "model": {"w": 0.477, "d": 0.278, "l": 0.245, "top": "1-0", "xg": [1.39, 0.92]}}], ["j28-marcador", {"j": 28, "when": "cap de setmana del 28 de febrer", "home": "LPA", "away": "SAB", "deadline": 1803668400000, "prize": "", "creator": null, "result": null, "createdAt": 1797240000028, "type": "score", "q": "UD Las Palmas – CE Sabadell", "teams": ["UD Las Palmas", "CE Sabadell"], "colors": [["#ffe500", "#0055a4"], ["#1c4ba0", "#ffffff"]], "model": {"w": 0.267, "d": 0.278, "l": 0.455, "top": "1-1", "xg": [1.37, 0.98]}}], ["j29-marcador", {"j": 29, "when": "cap de setmana del 7 de març", "home": "SAB", "away": "ALB", "deadline": 1804273200000, "prize": "", "creator": null, "result": null, "createdAt": 1797240000029, "type": "score", "q": "CE Sabadell – Albacete BP", "teams": ["CE Sabadell", "Albacete BP"], "colors": [["#1c4ba0", "#ffffff"], ["#ffffff", "#111111"]], "model": {"w": 0.465, "d": 0.278, "l": 0.257, "top": "1-0", "xg": [1.38, 0.95]}}], ["j30-marcador", {"j": 30, "when": "cap de setmana del 14 de març", "home": "TEN", "away": "SAB", "deadline": 1804878000000, "prize": "", "creator": null, "result": null, "createdAt": 1797240000030, "type": "score", "q": "CD Tenerife – CE Sabadell", "teams": ["CD Tenerife", "CE Sabadell"], "colors": [["#ffffff", "#0033a0"], ["#1c4ba0", "#ffffff"]], "model": {"w": 0.295, "d": 0.3, "l": 0.405, "top": "1-0", "xg": [1.17, 0.96]}}], ["j31-marcador", {"j": 31, "when": "cap de setmana del 21 de març", "home": "SAB", "away": "CEF", "deadline": 1805482800000, "prize": "", "creator": null, "result": null, "createdAt": 1797240000031, "type": "score", "q": "CE Sabadell – Celta Fortuna", "teams": ["CE Sabadell", "Celta Fortuna"], "colors": [["#1c4ba0", "#ffffff"], ["#8ac3ee", "#e4002b"]], "model": {"w": 0.534, "d": 0.255, "l": 0.211, "top": "1-0", "xg": [1.6, 0.91]}}], ["j32-marcador", {"j": 32, "when": "cap de setmana del 28 de març", "home": "SAB", "away": "MLL", "deadline": 1806087600000, "prize": "", "creator": null, "result": null, "createdAt": 1797240000032, "type": "score", "q": "CE Sabadell – RCD Mallorca", "teams": ["CE Sabadell", "RCD Mallorca"], "colors": [["#1c4ba0", "#ffffff"], ["#e20613", "#111111"]], "model": {"w": 0.368, "d": 0.302, "l": 0.33, "top": "1-1", "xg": [1.1, 1.03]}}], ["j33-marcador", {"j": 33, "when": "cap de setmana del 4 d'abril", "home": "VLL", "away": "SAB", "deadline": 1806688800000, "prize": "", "creator": null, "result": null, "createdAt": 1797240000033, "type": "score", "q": "Real Valladolid – CE Sabadell", "teams": ["Real Valladolid", "CE Sabadell"], "colors": [["#5b2b82", "#ffffff"], ["#1c4ba0", "#ffffff"]], "model": {"w": 0.278, "d": 0.285, "l": 0.437, "top": "1-1", "xg": [1.3, 0.98]}}], ["j34-marcador", {"j": 34, "when": "cap de setmana de l'11 d'abril", "home": "SAB", "away": "LEG", "deadline": 1807293600000, "prize": "", "creator": null, "result": null, "createdAt": 1797240000034, "type": "score", "q": "CE Sabadell – CD Leganés", "teams": ["CE Sabadell", "CD Leganés"], "colors": [["#1c4ba0", "#ffffff"], ["#1c3e94", "#ffffff"]], "model": {"w": 0.469, "d": 0.284, "l": 0.247, "top": "1-0", "xg": [1.34, 0.89]}}], ["j35-marcador", {"j": 35, "when": "cap de setmana del 18 d'abril", "home": "SAB", "away": "SPO", "deadline": 1807898400000, "prize": "", "creator": null, "result": null, "createdAt": 1797240000035, "type": "score", "q": "CE Sabadell – Real Sporting", "teams": ["CE Sabadell", "Real Sporting"], "colors": [["#1c4ba0", "#ffffff"], ["#d2001f", "#ffffff"]], "model": {"w": 0.439, "d": 0.289, "l": 0.272, "top": "1-0", "xg": [1.28, 0.95]}}], ["j36-marcador", {"j": 36, "when": "cap de setmana del 25 d'abril", "home": "EIB", "away": "SAB", "deadline": 1808503200000, "prize": "", "creator": null, "result": null, "createdAt": 1797240000036, "type": "score", "q": "SD Eibar – CE Sabadell", "teams": ["SD Eibar", "CE Sabadell"], "colors": [["#8a1538", "#0b2f6b"], ["#1c4ba0", "#ffffff"]], "model": {"w": 0.243, "d": 0.285, "l": 0.472, "top": "1-0", "xg": [1.34, 0.88]}}], ["j37-marcador", {"j": 37, "when": "cap de setmana del 2 de maig", "home": "SAB", "away": "GIR", "deadline": 1809108000000, "prize": "", "creator": null, "result": null, "createdAt": 1797240000037, "type": "score", "q": "CE Sabadell – Girona FC", "teams": ["CE Sabadell", "Girona FC"], "colors": [["#1c4ba0", "#ffffff"], ["#ce1126", "#ffffff"]], "model": {"w": 0.375, "d": 0.286, "l": 0.338, "top": "1-1", "xg": [1.21, 1.13]}}], ["j38-marcador", {"j": 38, "when": "cap de setmana del 9 de maig", "home": "ALM", "away": "SAB", "deadline": 1809712800000, "prize": "", "creator": null, "result": null, "createdAt": 1797240000038, "type": "score", "q": "UD Almería – CE Sabadell", "teams": ["UD Almería", "CE Sabadell"], "colors": [["#d7182a", "#ffffff"], ["#1c4ba0", "#ffffff"]], "model": {"w": 0.217, "d": 0.255, "l": 0.528, "top": "1-0", "xg": [1.6, 0.93]}}], ["j39-marcador", {"j": 39, "when": "cap de setmana del 16 de maig", "home": "AND", "away": "SAB", "deadline": 1810317600000, "prize": "", "creator": null, "result": null, "createdAt": 1797240000039, "type": "score", "q": "FC Andorra – CE Sabadell", "teams": ["FC Andorra", "CE Sabadell"], "colors": [["#002e7f", "#ffd100"], ["#1c4ba0", "#ffffff"]], "model": {"w": 0.284, "d": 0.278, "l": 0.438, "top": "1-1", "xg": [1.35, 1.04]}}], ["j40-marcador", {"j": 40, "when": "cap de setmana del 23 de maig", "home": "SAB", "away": "CAD", "deadline": 1810922400000, "prize": "", "creator": null, "result": null, "createdAt": 1797240000040, "type": "score", "q": "CE Sabadell – Cádiz CF", "teams": ["CE Sabadell", "Cádiz CF"], "colors": [["#1c4ba0", "#ffffff"], ["#ffd700", "#0047ab"]], "model": {"w": 0.502, "d": 0.271, "l": 0.227, "top": "1-0", "xg": [1.46, 0.89]}}], ["j41-marcador", {"j": 41, "when": "cap de setmana del 30 de maig", "home": "RSB", "away": "SAB", "deadline": 1811527200000, "prize": "", "creator": null, "result": null, "createdAt": 1797240000041, "type": "score", "q": "Real Sociedad B – CE Sabadell", "teams": ["Real Sociedad B", "CE Sabadell"], "colors": [["#0067b1", "#ffffff"], ["#1c4ba0", "#ffffff"]], "model": {"w": 0.342, "d": 0.284, "l": 0.374, "top": "1-1", "xg": [1.22, 1.15]}}], ["j42-marcador", {"j": 42, "when": "cap de setmana del 6 de juny", "home": "SAB", "away": "CAS", "deadline": 1812132000000, "prize": "", "creator": null, "result": null, "createdAt": 1797240000042, "type": "score", "q": "CE Sabadell – CD Castellón", "teams": ["CE Sabadell", "CD Castellón"], "colors": [["#1c4ba0", "#ffffff"], ["#111111", "#ffffff"]], "model": {"w": 0.329, "d": 0.282, "l": 0.389, "top": "1-1", "xg": [1.13, 1.26]}}]];
+const S={db:null,me:null,admin:false,porres:[],jug:{},loadedP:false,confirmedJ:false,offline:false,slow:false,tab:'porres',drafts:{},status:{},pending:false,confettiDone:{},delArm:null};
+const TYPES={score:'Marcador',choice:'Opció múltiple',number:'Número',split:'Reparteix 100'};
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const now=()=>Date.now();
+const stateOf=p=>p.result!=null?'done':(now()<p.deadline?'open':'closed');
+const fmtDate=ms=>new Date(ms).toLocaleString('ca-ES',{weekday:'long',day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'});
+const fmtShort=ms=>new Date(ms).toLocaleString('ca-ES',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+function left(ms){const d=ms-now();if(d<=0)return 'tancada';const m=Math.floor(d/6e4),h=Math.floor(m/60),dd=Math.floor(h/24);if(dd>=2)return dd+' dies';if(h>=1)return h+' h';return Math.max(1,m)+' min'}
+const alias=uid=>(S.jug[uid]&&S.jug[uid].alias)||'Anònim';
+const myBet=p=>S.me&&S.jug[S.me]&&S.jug[S.me].bets&&S.jug[S.me].bets[p.id];
+const betsFor=p=>Object.entries(S.jug).filter(([u,j])=>j.bets&&j.bets[p.id]).map(([u,j])=>({uid:u,alias:j.alias||'Anònim',pick:j.bets[p.id].pick}));
+const canResolve=p=>S.admin;
+const sign=x=>Math.sign(x);
+const isSab=p=>p.home==='SAB';
+const rival=p=>p.teams?(isSab(p)?p.teams[1]:p.teams[0]):'';
+const fmtPick=(p,pick)=>{if(pick==null)return '—';if(p.type==='score')return pick.a+' – '+pick.b;if(p.type==='choice')return p.options[pick]??'—';if(p.type==='number')return pick+(p.unit?' '+p.unit:'');if(p.type==='split')return p.options.map((o,i)=>o+' '+(pick[i]||0)).join(' · ');return ''};
+const KIT={ALM:['#d7182a','#ffffff','v'],CAS:['#111111','#ffffff','v'],GRA:['#c8102e','#ffffff','h'],GIR:['#ce1126','#ffffff','v'],BUR:['#ffffff','#111111','s'],COR:['#007a3d','#ffffff','v'],EIB:['#8a1538','#0b2f6b','v'],MLL:['#e20613','#111111','s'],LPA:['#ffe500','#0055a4','s'],SPO:['#d2001f','#ffffff','v'],VLL:['#5b2b82','#ffffff','v'],OVI:['#0047ab','#ffffff','s'],SAB:['#1c4ba0','#ffffff','q'],ELD:['#00539f','#c8102e','v'],TEN:['#ffffff','#0033a0','s'],LEG:['#1c3e94','#ffffff','v'],ALB:['#ffffff','#111111','s'],RSB:['#0067b1','#ffffff','v'],CEF:['#8ac3ee','#e4002b','s'],CAD:['#ffd700','#0047ab','s'],AND:['#002e7f','#ffd100','t','#c8102e'],CEU:['#ffffff','#111111','s']};
+const JSP='M13 3 L17 2 Q20 6 23 2 L27 3 L38 10 L34 18 L30 15.5 L30 38 L10 38 L10 15.5 L6 18 L2 10 Z';
+function kit(code,cls=''){const k=KIT[code];if(!k)return crest(null,cls);const[a,b,p,x]=k;let o=`<rect width="40" height="40" fill="${a}"/>`;
+  if(p==='v'){for(let i=1;i<8;i+=2)o+=`<rect x="${i*5}" width="5" height="40" fill="${b}"/>`}
+  else if(p==='h'){for(let y=8;y<40;y+=8)o+=`<rect y="${y}" width="40" height="4" fill="${b}"/>`}
+  else if(p==='q'){o+=`<rect x="20" width="20" height="21" fill="${b}"/><rect y="21" width="20" height="19" fill="${b}"/>`}
+  else if(p==='t'){o+=`<rect x="14" width="12" height="40" fill="${b}"/><rect x="26" width="14" height="40" fill="${x}"/>`}
+  else{o+=`<path d="M2 10 L6 18 L10 15.5 L10 13 L5 8 Z M38 10 L34 18 L30 15.5 L30 13 L35 8 Z" fill="${b}"/><path d="M15 2.6 Q20 8.5 25 2.6 L23 2 Q20 6 17 2 Z" fill="${b}"/>`}
+  return `<svg class="kit ${cls}" viewBox="0 0 40 40" aria-hidden="true"><g clip-path="url(#jsy)">${o}</g><path d="${JSP}" fill="none" stroke="rgba(0,0,0,.4)" stroke-width="1.2" stroke-linejoin="round"/></svg>`}
+const crest=(c,cls='')=>{const a=c&&c[0]||'#888',b=c&&c[1]||'#fff';return `<span class="crest ${cls}" style="background:linear-gradient(135deg,${esc(a)} 0 50%,${esc(b)} 50% 100%)"></span>`};
+
+/* ---------- scoring ---------- */
+const bonus=(share,n,solo)=>n<3?0:(solo||share<=.10)?12:share<=.25?8:share<=.40?4:0;
+function scorePorra(p){
+  const bs=betsFor(p),r=p.result,out={};if(r==null)return out;const n=bs.length;
+  if(p.type==='score'){const rs=sign(r.a-r.b);const right=bs.filter(b=>sign(b.pick.a-b.pick.b)===rs).length;const exacts=bs.filter(b=>b.pick.a===r.a&&b.pick.b===r.b).length;
+    bs.forEach(b=>{let pts=0,exact=false,contra=false;if(b.pick.a===r.a&&b.pick.b===r.b){pts=10;exact=true;if(exacts===1&&n>=3)pts+=4}else if(sign(b.pick.a-b.pick.b)===rs){pts=4+((b.pick.a-b.pick.b)===(r.a-r.b)?2:0)}
+      const bo=pts>0?bonus(right/n,n,right===1):0;if(bo){pts+=bo;contra=true}out[b.uid]={pts,exact,contra}})}
+  if(p.type==='choice'){const right=bs.filter(b=>b.pick===r).length;bs.forEach(b=>{let pts=b.pick===r?6:0,contra=false;const bo=pts?bonus(right/n,n,right===1):0;if(bo){pts+=bo;contra=true}out[b.uid]={pts,exact:false,contra}})}
+  if(p.type==='number'){const tol=p.tol>0?p.tol:Math.max(Math.abs(r)*.2,1);const errs=bs.map(b=>Math.abs(b.pick-r));const best=Math.min(...errs);
+    bs.forEach((b,i)=>{let pts=Math.round(8*Math.max(0,1-errs[i]/tol));const exact=errs[i]===best;if(exact)pts+=4;out[b.uid]={pts,exact,contra:false}})}
+  if(p.type==='split'){const avg=n?bs.reduce((s,b)=>s+(b.pick[r]||0),0)/n:0;bs.forEach(b=>{const a=b.pick[r]||0;let pts=Math.round(a/10),contra=false;const bo=a>=50?bonus(avg/100,n,false):0;if(bo){pts+=bo;contra=true}out[b.uid]={pts,exact:a===100,contra}})}
+  return out}
+function jornadaScores(j){const tot={};S.porres.filter(p=>p.j===j&&p.result!=null).forEach(p=>{const sc=scorePorra(p);for(const u in sc)tot[u]=(tot[u]||0)+sc[u].pts});return tot}
+function standings(){
+  const tot={};Object.keys(S.jug).forEach(u=>tot[u]={uid:u,pts:0,played:0,exact:0,contra:0,best:0,run:0,jw:0});
+  const done=S.porres.filter(p=>p.result!=null).sort((a,b)=>a.deadline-b.deadline);
+  done.forEach(p=>{const sc=scorePorra(p);for(const u in tot){const t=tot[u],s=sc[u];if(!s)continue;t.played++;t.pts+=s.pts;if(s.exact)t.exact++;if(s.contra)t.contra++;t.run=s.pts>0?t.run+1:0;t.best=Math.max(t.best,t.run)}});
+  [...new Set(done.filter(p=>p.j).map(p=>p.j))].forEach(j=>{const js=jornadaScores(j);const mx=Math.max(0,...Object.values(js));if(mx>0)for(const u in js)if(js[u]===mx&&tot[u])tot[u].jw++});
+  return Object.values(tot).filter(t=>t.played>0||t.uid===S.me).sort((a,b)=>b.pts-a.pts||b.exact-a.exact)}
+function badgeHtml(t){let h='';if(t.jw)h+=`<span class="bdg red">Rei de la jornada ×${t.jw}</span>`;if(t.exact)h+=`<span class="bdg gold">Endeví ×${t.exact}</span>`;if(t.contra)h+=`<span class="bdg">Contracorrent ×${t.contra}</span>`;if(t.best>=3)h+=`<span class="bdg green">Ratxa de ${t.best}</span>`;return h}
+
+/* ---------- jornades ---------- */
+function jornades(){const m={};S.porres.filter(p=>p.j).forEach(p=>{(m[p.j]=m[p.j]||[]).push(p)});
+  return Object.keys(m).map(Number).sort((a,b)=>a-b).map(j=>{const ps=m[j].sort((a,b)=>(a.type==='score'?0:1)-(b.type==='score'?0:1));const main=ps.find(p=>p.type==='score')||ps[0];
+    const st=ps.every(p=>p.result!=null)?'done':ps.some(p=>now()<p.deadline)?'open':'closed';return {j,ps,main,st}})}
+const LOCK='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11.5" rx="2.5" fill="currentColor"/><path d="M8 10V7.2a4 4 0 0 1 8 0V10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="15.6" r="1.6" fill="var(--bg)"/></svg>';
+const kickShort=p=>p.kickoff?fmtShort(p.kickoff):'hora per confirmar';
+function kickForm(p,label){const k='ko_'+p.id;const dv=S.drafts[k]??(p.kickoff?toLocalInput(p.kickoff):'');return `<div class="kickform"><label>${label||'Hora del partit'}<input type="datetime-local" data-k="${esc(k)}" value="${esc(dv)}"></label><button class="btn small" type="button" data-pid="${esc(p.id)}" data-setko="1">Desar l'hora</button><div class="status err" style="grid-column:1/-1;min-height:0">${esc(S.status[k]||'')}</div></div>`}
+const waLink=t=>'https://wa.me/?text='+encodeURIComponent(t);
+function inviteText(J){const m=J.main;const dl=fmtShort(m.deadline);return `⚽ Porra de la Penya · Jornada ${J.j}\n${m.teams[0]} – ${m.teams[1]} (${m.when})\nEndevina el marcador del Sabadell.${m.kickoff?' Comença '+fmtShort(m.kickoff)+'. Les apostes es tanquen 5 minuts abans.':' Tens fins '+dl+'.'}${APP_URL?'\n👉 '+APP_URL+'#j-'+J.j:''}`}
+function resultText(J){const m=J.main;const js=jornadaScores(J.j);const top=Object.entries(js).sort((a,b)=>b[1]-a[1]).slice(0,3);const st=standings().slice(0,5);
+  let t=`🏆 Porra de la Penya · Jornada ${J.j}\n${m.teams[0]} ${m.result?m.result.a+'-'+m.result.b:''} ${m.teams[1]}`;
+  const g=J.ps.find(p=>p.type==='choice'&&p.result!=null);if(g)t+=`\nPrimer gol del Sabadell: ${g.options[g.result]}`;
+  if(top.length)t+=`\n\nLa jornada: ${top.map(([u,v],i)=>`${i+1}. ${alias(u)} (${v})`).join(' · ')}`;
+  if(st.length)t+=`\nClassificació: ${st.map((x,i)=>`${i+1}. ${alias(x.uid)} ${x.pts}`).join(' · ')}`;
+  return t+(APP_URL?'\n'+APP_URL:'')}
+
+/* ---------- render ---------- */
+function safeRender(){const a=document.activeElement;if(a&&a.matches&&a.matches('#app input,#app textarea,#app select')){S.pending=true;return}S.pending=false;render()}
+document.addEventListener('focusout',()=>setTimeout(()=>{if(S.pending)safeRender()},0));
+function route(){const h=location.hash.slice(1);if(h.startsWith('j-'))return {j:+h.slice(2)};if(h.startsWith('p-'))return {p:h.slice(2)};return {}}
+function render(){
+  $('#newBtn').hidden=!S.admin;const jb=$('#juntaBtn');if(jb){jb.textContent=S.admin?'Has entrat com a junta · Sortir':'Accés de la junta'}$('#juntaMsg').textContent=S.juntaMsg||'';
+  const chip=$('#meChip');if(S.me&&S.jug[S.me]){chip.hidden=false;chip.textContent=S.jug[S.me].alias}else chip.hidden=true;
+  document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',String(t.dataset.tab===S.tab)));
+  const r=route(),app=$('#app');
+  if(S.offline){app.innerHTML=`<div class="panel empty"><h2>No s'ha pogut connectar</h2><p class="note">Revisa la connexió i torna a obrir la porra. Si continua passant, avisa la junta.</p></div>`;return}
+  if(S.loadedP&&!S.porres.length&&!S.seeding){app.innerHTML=S.admin?`<div class="panel empty"><h2>Benvingut, junta</h2><p class="note">La base de dades és buida. Carrega el calendari del Sabadell: les 24 jornades que queden, de la 19 a la 42.</p><button class="btn" type="button" id="seedBtn">Carregar el calendari</button><div class="status err">${esc(S.status.seed||'')}</div></div>`:`<div class="panel empty"><h2>Encara no hi ha cap jornada</h2><p class="note">La junta encara no ha carregat el calendari. Torna-hi d'aquí a una estona.</p></div>`;return}
+  if(!S.loadedP){app.innerHTML=`<p class="note">${S.slow?'Encara no arriben les dades. Revisa la connexió.':'Carregant la porra…'}</p>`;return}
+  $('#tabs').hidden=!!(r.j||r.p);
+  if(r.j){const J=jornades().find(x=>x.j===r.j);app.innerHTML=J?jornadaView(J):notFound();J&&J.ps.forEach(afterDetail);return}
+  if(r.p){const p=S.porres.find(x=>x.id===r.p);app.innerHTML=p?backBtn()+`<div class="dhead">${metaLine(p)}<h2 class="dq">${esc(p.q)}</h2>${p.prize?`<span class="prize">Premi · ${esc(p.prize)}</span>`:''}</div>`+porraBody(p):notFound();p&&afterDetail(p);return}
+  app.innerHTML=`${jornades().some(J=>J.st==='open')?'':aliasBox()}<div class="grid"><section class="porrescol" ${S.tab==='rank'?'hidden':''}>${home()}</section><aside class="rankcol" ${S.tab==='porres'?'hidden':''}>${rankHtml()}${howto()}</aside></div>`}
+const backBtn=()=>`<button class="back" data-go="home" type="button">← Totes les jornades</button>`;
+const notFound=()=>backBtn()+'<p>Aquesta porra ja no existeix.</p>';
+function metaLine(p){const st=stateOf(p);const n=betsFor(p).length;return `<div class="meta"><span class="pill ${st==='open'?'p-open':st==='done'?'p-done':'p-closed'}">${st==='open'?'Oberta':st==='done'?'Resolta':'Tancada'}</span><span>${TYPES[p.type]}</span><span>· tanca ${esc(fmtShort(p.deadline))}</span><span>· ${n} ${n===1?'aposta':'apostes'}</span></div>`}
+
+function aliasBox(){
+  if(!S.me||!S.confirmedJ||S.jug[S.me])return '';
+  return `<form class="panel form" id="aliasForm" style="margin-bottom:22px"><h2>Benvingut a la porra de la penya</h2><p class="note" style="margin:0">Posa el nom amb què et coneixen a la penya. Sortirà a la classificació i al podi.</p><div class="row2"><input id="aliasIn" data-k="alias" maxlength="24" placeholder="El teu nom o malnom" value="${esc(S.drafts.alias??'')}" autocomplete="nickname"><button class="btn" type="submit">Entrar a jugar</button></div><div class="status err">${esc(S.status.alias||'')}</div></form>`}
+
+function modelBar(m,p){if(!m)return '';const w=Math.round(m.w*100),d=Math.round(m.d*100),l=100-w-d;
+  return `<div class="mbar"><div class="tr" role="img" aria-label="Model: victòria ${w}%, empat ${d}%, derrota ${l}%"><i style="width:${w}%;background:var(--sky)"></i><i style="width:${d}%;background:var(--line)"></i><i style="width:${l}%;background:var(--red)"></i></div><div class="lg"><span>Guanya el Sabadell <b>${w}%</b></span><span>Empat <b>${d}%</b></span><span>Perd <b>${l}%</b></span></div><div class="note" style="margin:0">Segons el model del simulador · marcador més probable ${esc(m.top.replace('-',' – '))}</div></div>`}
+
+function home(){
+  const Js=jornades();const others=S.porres.filter(p=>!p.j);
+  if(!Js.length&&!others.length)return `<div class="panel empty"><h2>Encara no hi ha cap porra</h2><p class="note">Crea la primera amb el botó de dalt.</p></div>`;
+  const open=Js.filter(J=>J.st==='open'),closed=Js.filter(J=>J.st==='closed'),done=Js.filter(J=>J.st==='done').reverse();
+  let h='';
+  if(open[0])h+=heroCard(open[0]);
+  if(closed.length)h+=`<h3>Pendents de resultat</h3><div class="rows">${closed.map(rowJ).join('')}</div>`;
+  if(open.length>1){const nx=open.slice(1,5),rest=open.slice(5);h+=`<h3>Properes jornades</h3><div class="rows">${nx.map(rowJ).join('')}</div>${rest.length?`<details class="more"><summary>Veure tot el calendari (${rest.length} jornades més)</summary><div class="rows">${rest.map(rowJ).join('')}</div></details>`:''}`}
+  if(done.length)h+=`<h3>Jornades resoltes</h3><div class="rows">${done.map(rowJ).join('')}</div>`;
+  if(others.length)h+=`<h3>Altres porres de la penya</h3><div class="tickets">${others.sort((a,b)=>a.deadline-b.deadline).map(ticket).join('')}</div>`;
+  return h}
+function heroCard(J){const m=J.main;const st=stateOf(m);const mb=myBet(m);const id=esc(m.id);let body;
+  if(st!=='open')body=`<div class="locked">${LOCK}<b style="font-size:20px">Apostes tancades</b>${m.kickoff?`<span>El partit comença ${esc(fmtDate(m.kickoff))}</span>`:''}${mb?`<span>La teva porra: <b>${esc(fmtPick(m,mb.pick))}</b></span>`:''}</div>`;
+  else if(!S.me)body=`<p style="text-align:center">Obre la porra amb la sessió iniciada per apostar.</p>`;
+  else if(!S.jug[S.me])body=S.confirmedJ?`<form class="form" id="aliasForm"><label>Primer, com et diuen a la penya?<input data-k="alias" maxlength="24" placeholder="El teu nom o malnom" value="${esc(S.drafts.alias??'')}" autocomplete="nickname"></label><button class="btn go" type="submit">Entrar a jugar</button><div class="status err">${esc(S.status.alias||'')}</div></form>`:'<p style="text-align:center">Carregant…</p>';
+  else{const k='bet_'+m.id;let d=S.drafts[k];if(d==null){d=mb?{...mb.pick}:{a:0,b:0};S.drafts[k]=d}const stt=S.status[k];
+    const side=i=>`<div class="side">${kit(i?m.away:m.home)}<span>${esc(m.teams[i])}</span><div class="stepper"><button type="button" data-pid="${id}" data-step="${i?'b':'a'}" data-d="-1" aria-label="Menys">−</button><output class="big">${i?d.b:d.a}</output><button type="button" data-pid="${id}" data-step="${i?'b':'a'}" data-d="1" aria-label="Més">+</button></div></div>`;
+    body=`<div class="hbet">${side(0)}<span class="dash" style="padding-top:34px">–</span>${side(1)}</div><div class="actions" style="justify-content:center"><button class="btn go" type="button" data-pid="${id}" data-save="1">${mb?'Desar el canvi':'Apostar'}</button></div><div class="status ${stt&&stt.ok?'ok':'err'}" style="text-align:center">${esc(stt?stt.t:'')}</div>`}
+  return `<article class="hero"><div class="hd"><span>Jornada ${J.j} · ${esc(m.when)}</span><span>${m.kickoff?'Comença '+esc(fmtShort(m.kickoff)):'Hora per confirmar'}</span></div><div class="bd">
+  <h2 class="cta">${st!=='open'?'Porra tancada':mb?'La teva porra':'Fes la porra!'}</h2>${body}
+  ${st==='open'?`<div class="cdl" style="text-align:center"><span class="lock">${LOCK}${m.kickoff?'Es tanca 5 minuts abans del partit':'Es tanca '+esc(fmtShort(m.deadline))} · queden ${esc(left(m.deadline))}</span></div>`:''}
+  ${modelBar(m.model)}
+  ${S.admin&&st==='open'&&!m.kickoff?kickForm(m,'Junta: hora del partit (tanca 5 min abans)'):''}
+  <div class="actions"><a class="btn wa" href="${esc(waLink(inviteText(J)))}" target="_blank" rel="noopener">Enviar al grup de WhatsApp</a><button class="btn white" type="button" data-openj="${J.j}">Veure qui hi ha apostat</button></div>
+  </div></article>`}
+function rowJ(J){const m=J.main;const home=isSab(m);const mine=J.ps.every(p=>myBet(p));
+  let rt;if(J.st==='done'){const js=jornadaScores(J.j);const my=S.me&&js[S.me];rt=`${m.result?m.result.a+' – '+m.result.b:''}<small>${my!=null&&my!==false&&S.me in js?my+' punts teus':'resolta'}</small>`}
+  else if(J.st==='closed')rt=`<span class="lock">${LOCK}Tancada</span><small>esperant resultat</small>`;
+  else rt=`<span class="${mine?'done-ok':'pend'}">${mine?'Feta ✓':'Pendent'}</span><small>tanca ${esc(new Date(m.deadline).toLocaleDateString('ca-ES',{day:'numeric',month:'short'}))}</small>`;
+  const riv=home?m.away:m.home;
+  return `<button class="row" type="button" data-openj="${J.j}"><span class="jn">J${J.j}</span>${kit(riv,'sm')}<span class="rv">${home?'vs':'a'} ${esc(rival(m))}<small>${home?'a la Nova Creu Alta':'a fora'} · ${m.kickoff?esc(fmtShort(m.kickoff)):esc(m.when)}</small></span><span class="rt">${rt}</span></button>`}
+function ticket(p){const st=stateOf(p),n=betsFor(p).length,mb=myBet(p);
+  return `<button class="ticket" type="button" data-openp="${esc(p.id)}">${metaLine(p)}<p class="q">${esc(p.q)}</p><span style="font-size:14px;font-weight:600">${mb?'La teva: '+esc(fmtPick(p,mb.pick)):st==='open'?'Encara no hi has apostat':''}</span></button>`}
+
+function rankHtml(){
+  const st=standings();
+  if(!st.length||st.every(t=>!t.played))return `<div class="rankhd">Classificació de la penya</div><div class="panel"><p style="margin:0">La classificació s'omple quan es resol la primera jornada.</p></div>`;
+  return `<div class="rankhd">Classificació de la penya</div><ol class="rank">${st.map((t,i)=>`<li class="${t.uid===S.me?'mine':''}"><span class="pos">${i+1}</span><div><div class="who">${esc(alias(t.uid))}${t.uid===S.me?' (tu)':''}</div><div class="badges">${badgeHtml(t)}</div></div><span class="pts">${t.pts}<small> pts</small></span></li>`).join('')}</ol>`}
+function howto(){return `<div class="panel howto" style="margin-top:22px"><h2 style="font-size:20px">Com es puntua</h2><ol><li><b>Marcador:</b> resultat exacte 10 punts; encertar qui guanya o l'empat 4, i 2 més si l'encertes per la mateixa diferència.</li><li><b>Contracorrent:</b> si encertes allò que pocs havien dit, bonus de +4 (menys del 40% de la penya), +8 (menys del 25%) o +12 (menys del 10% o ets l'únic).</li><li><b>Endeví únic:</b> +4 més si ets l'únic que clava el marcador.</li><li>Els bonus compten a partir de 3 participants.</li><li><b>Rei de la jornada:</b> qui fa més punts al partit.</li></ol></div>`}
+
+function jornadaView(J){const m=J.main;
+  let h=backBtn()+`<div class="dhead"><div class="meta"><span class="pill ${J.st==='open'?'p-open':J.st==='done'?'p-done':'p-closed'}">${J.st==='open'?'Oberta':J.st==='done'?'Resolta':'Tancada'}</span><span>Jornada ${J.j}</span><span>· ${esc(m.when)}</span><span>· ${m.kickoff?'comença '+esc(fmtDate(m.kickoff)):'hora per confirmar'}</span></div>
+  <div class="match" style="max-width:560px">${'<div class="side">'+kit(m.home,'md')+'<span>'+esc(m.teams[0])+'</span></div>'}<span class="vs">${m.result?esc(m.result.a+' – '+m.result.b):'vs'}</span>${'<div class="side">'+kit(m.away,'md')+'<span>'+esc(m.teams[1])+'</span></div>'}</div>
+  ${m.result==null?`<div style="max-width:560px">${modelBar(m.model)}</div>`:''}
+  <div class="actions">${J.st==='done'?`<a class="btn wa" href="${esc(waLink(resultText(J)))}" target="_blank" rel="noopener">Enviar resultats al grup</a>`:J.st==='open'?`<a class="btn wa" href="${esc(waLink(inviteText(J)))}" target="_blank" rel="noopener">Enviar la jornada al grup</a>`:''}</div></div>`;
+  if(J.st==='closed')h+=`<div class="lockbar">${LOCK}<div><b>Apostes tancades</b><div style="font-size:14px;opacity:.85">Es van tancar 5 minuts abans del partit. Ara toca esperar el resultat.</div></div></div>`;
+  J.ps.forEach(p=>{h+=`<section class="block"><h2>${p.type==='score'?'El marcador':esc(p.q)}</h2>${porraBody(p)}</section>`});
+  return h}
+
+function porraBody(p){const st=stateOf(p),bs=betsFor(p);
+  if(st==='open')return `<div class="dgrid"><section class="panel form">${betForm(p)}</section><section><h3 style="margin-top:0">Ja hi han apostat</h3>${bs.length?`<div class="who-bet">${bs.map(b=>`<span>${esc(b.alias)}</span>`).join('')}</div>`:'<p class="note">Ningú encara. Sigues el primer.</p>'}<p class="note">Les apostes dels altres no es veuen fins que tanca la porra.</p>${canResolve(p)?adminTools(p):''}</section></div>`;
+  if(st==='closed')return `<div class="dgrid"><section><h3 style="margin-top:0">Què ha dit la penya</h3>${dist(p)}</section><section>${canResolve(p)?`<div class="panel form">${resultForm(p)}</div>`:'<div class="panel"><p style="margin:0">Esperant que la junta hi posi el resultat.</p></div>'}${picksTable(p,null)}${canResolve(p)?adminTools(p):''}</section></div>`;
+  const sc=scorePorra(p);const top=bs.map(b=>({...b,...sc[b.uid]})).sort((a,b)=>b.pts-a.pts);
+  return `<div class="dgrid"><section><h3 style="margin-top:0">Resultat</h3><div class="result${p.type==='score'?'':' txt'}">${esc(fmtPick(p,p.result))}</div>${podium(top,p.id)}</section><section><h3 style="margin-top:0">Què ha dit la penya</h3>${dist(p)}${picksTable(p,sc)}${canResolve(p)?adminTools(p):''}</section></div>`}
+
+function betForm(p){
+  const mine=myBet(p);const k='bet_'+p.id,id=esc(p.id);
+  if(!S.me)return `<p>Per apostar has d'obrir la porra amb la sessió iniciada.</p>`;
+  if(!S.jug[S.me])return `<p>Primer posa el teu nom a la pàgina principal.</p><button class="btn" data-go="home" type="button">Posar el nom</button>`;
+  let d=S.drafts[k];if(d==null){d=mine?JSON.parse(JSON.stringify(mine.pick)):(p.type==='score'?{a:0,b:0}:p.type==='choice'?null:p.type==='number'?'':p.options.map(()=>0));S.drafts[k]=d}
+  let body='';
+  if(p.type==='score'){const t=p.teams||['Local','Visitant'];body=`<div class="score">${[0,1].map(i=>`<div class="team"><span>${esc(t[i])}</span><div class="stepper"><button type="button" data-pid="${id}" data-step="${i?'b':'a'}" data-d="-1" aria-label="Menys">−</button><output class="big">${i?d.b:d.a}</output><button type="button" data-pid="${id}" data-step="${i?'b':'a'}" data-d="1" aria-label="Més">+</button></div></div>${i?'':'<span class="dash">–</span>'}`).join('')}</div>`}
+  if(p.type==='choice')body=`<div class="opts">${p.options.map((o,i)=>`<button type="button" class="opt" data-pid="${id}" data-pick="${i}" aria-pressed="${d===i}"><span>${esc(o)}</span><span>${d===i?'✓':''}</span></button>`).join('')}</div>`;
+  if(p.type==='number')body=`<label>La teva previsió${p.unit?' ('+esc(p.unit)+')':''}<input data-k="${esc(k)}" inputmode="decimal" type="number" step="any" value="${esc(d)}" placeholder="Escriu un número"></label>`;
+  if(p.type==='split'){const sum=d.reduce((a,b)=>a+b,0),rest=100-sum;body=`<div class="stack">${d.map((v,i)=>`<i style="width:${v}%;background:${pal(i)}"></i>`).join('')}</div><div class="left ${rest===0?'ok':rest<0?'bad':''}">${rest===0?'Repartiment complet':rest>0?'Et queden '+rest+' punts':'Te n\'has passat '+(-rest)}</div><div class="split">${p.options.map((o,i)=>`<div class="srow"><span style="font-weight:700;border-left:6px solid ${pal(i)};padding-left:8px">${esc(o)}</span><div class="stepper"><button type="button" data-pid="${id}" data-split="${i}" data-d="-5" aria-label="Menys">−</button><output>${d[i]}</output><button type="button" data-pid="${id}" data-split="${i}" data-d="5" aria-label="Més">+</button></div></div>`).join('')}</div>`}
+  const stt=S.status[k];
+  return `<h2 style="font-size:20px">${mine?'Canvia la teva aposta':'La teva aposta'}</h2>${body}<button class="btn" type="button" data-pid="${id}" data-save="1">${mine?'Desar el canvi':'Apostar'}</button><div class="status ${stt&&stt.ok?'ok':'err'}">${esc(stt?stt.t:'')}</div><p class="note" style="margin:0">Pots canviar-la fins al tancament.</p>`}
+
+function resultForm(p){
+  const k='res_'+p.id,id=esc(p.id);let d=S.drafts[k];if(d==null){d=p.type==='score'?{a:0,b:0}:p.type==='number'?'':null;S.drafts[k]=d}
+  let body='';
+  if(p.type==='score'){const t=p.teams||['Local','Visitant'];body=`<div class="score">${[0,1].map(i=>`<div class="team"><span>${esc(t[i])}</span><div class="stepper"><button type="button" data-pid="${id}" data-rstep="${i?'b':'a'}" data-d="-1" aria-label="Menys">−</button><output class="big">${i?d.b:d.a}</output><button type="button" data-pid="${id}" data-rstep="${i?'b':'a'}" data-d="1" aria-label="Més">+</button></div></div>${i?'':'<span class="dash">–</span>'}`).join('')}</div>`}
+  else if(p.type==='number')body=`<label>Resultat real<input data-k="${esc(k)}" type="number" step="any" inputmode="decimal" value="${esc(d)}"></label>`;
+  else body=`<div class="opts">${p.options.map((o,i)=>`<button type="button" class="opt" data-pid="${id}" data-rpick="${i}" aria-pressed="${d===i}"><span>${esc(o)}</span><span>${d===i?'✓':''}</span></button>`).join('')}</div>`;
+  return `<h2 style="font-size:20px">Posa el resultat</h2>${body}<button class="btn" type="button" data-pid="${id}" data-resolve="1">Confirmar i repartir punts</button><div class="status err">${esc(S.status[k]||'')}</div>`}
+
+function adminTools(p){const id=esc(p.id),armed=S.delArm===p.id,k='dl_'+p.id;const dv=S.drafts[k]??toLocalInput(p.deadline);
+  const timing=p.j?kickForm(p,'Hora del partit (les apostes es tanquen 5 minuts abans)'):`<label>Hora de tancament<input type="datetime-local" data-k="${esc(k)}" value="${esc(dv)}"></label><div class="actions"><button class="btn ghost small" type="button" data-pid="${id}" data-setdl="1">Canviar el tancament</button></div>`;
+  return `<details class="more" style="margin-top:14px"><summary>Opcions de la junta</summary><div class="form" style="padding:4px 6px 8px">${timing}<div class="actions">${p.result!=null?`<button class="btn ghost small" type="button" data-pid="${id}" data-unresolve="1">Corregir el resultat</button>`:''}<button class="btn danger small" type="button" data-pid="${id}" data-del="1">${armed?'Segur? Toca per esborrar':'Esborrar la porra'}</button></div><div class="status err">${esc(S.status[k]||'')}</div></div></details>`}
+function toLocalInput(ms){const d=new Date(ms),z=n=>String(n).padStart(2,'0');return `${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())}T${z(d.getHours())}:${z(d.getMinutes())}`}
+
+function dist(p){
+  const bs=betsFor(p);if(!bs.length)return '<p class="note">Ningú hi va apostar.</p>';const r=p.result;
+  if(p.type==='score'){const c={};bs.forEach(b=>{const k=b.pick.a+' – '+b.pick.b;c[k]=(c[k]||0)+1});const arr=Object.entries(c).sort((a,b)=>b[1]-a[1]).slice(0,7);const mx=arr[0][1];const rk=r?r.a+' – '+r.b:null;
+    return `<div class="bars">${arr.map(([k,v])=>`<div class="bar ${k===rk?'win':''}"><span class="lab">${esc(k)}</span><span class="trk"><span class="fill" style="display:block;width:${v/mx*100}%"></span></span><span class="v">${v}</span></div>`).join('')}</div>`}
+  if(p.type==='choice'){const c=p.options.map(()=>0);bs.forEach(b=>c[b.pick]++);return `<div class="bars">${p.options.map((o,i)=>`<div class="bar ${r===i?'win':''}"><span class="lab">${esc(o)}</span><span class="trk"><span class="fill" style="display:block;width:${c[i]/bs.length*100}%"></span></span><span class="v">${Math.round(c[i]/bs.length*100)}%</span></div>`).join('')}</div>`}
+  if(p.type==='split'){const avg=p.options.map((o,i)=>bs.reduce((s,b)=>s+(b.pick[i]||0),0)/bs.length);return `<div class="bars">${p.options.map((o,i)=>`<div class="bar ${r===i?'win':''}"><span class="lab">${esc(o)}</span><span class="trk"><span class="fill" style="display:block;width:${avg[i]}%"></span></span><span class="v">${Math.round(avg[i])}</span></div>`).join('')}</div>`}
+  if(p.type==='number'){const vs=bs.map(b=>+b.pick);if(r!=null)vs.push(+r);let lo=Math.min(...vs),hi=Math.max(...vs);if(lo===hi){lo-=1;hi+=1}const pd=(hi-lo)*.06;lo-=pd;hi+=pd;const x=v=>(v-lo)/(hi-lo)*100;
+    return `<div class="strip">${bs.map(b=>`<span class="dot" style="left:${x(+b.pick)}%" title="${esc(b.alias)}: ${esc(b.pick)}"></span>`).join('')}${r!=null?`<span class="mark" style="left:${x(+r)}%"><span style="${x(+r)>70?'left:auto;right:6px':''}">${esc(r)}</span></span>`:''}<span class="axis" style="left:0">${esc(+(lo+pd).toFixed(1))}</span><span class="axis" style="right:0">${esc(+(hi-pd).toFixed(1))}</span></div>`}
+  return ''}
+function picksTable(p,sc){const bs=betsFor(p);if(!bs.length)return '';const rows=bs.map(b=>({...b,s:sc?sc[b.uid]:null})).sort((a,b)=>sc?(b.s.pts-a.s.pts):a.alias.localeCompare(b.alias));
+  return `<div class="scroll" style="margin-top:16px"><table><thead><tr><th>Qui</th><th>Aposta</th>${sc?'<th style="text-align:right">Punts</th>':''}</tr></thead><tbody>${rows.map(b=>`<tr><td><b>${esc(b.alias)}</b>${b.s&&b.s.exact?' <span class="bdg gold">Endeví</span>':''}${b.s&&b.s.contra?' <span class="bdg">Contracorrent</span>':''}</td><td>${esc(fmtPick(p,b.pick))}</td>${sc?`<td class="n">${b.s.pts}</td>`:''}</tr>`).join('')}</tbody></table></div>`}
+function podium(top,pid){if(!top.length)return '';const t=[top[1],top[0],top[2]],cls=['g2','g1','g3'];
+  return `<div class="podium" data-podium="${esc(pid)}">${t.map((x,i)=>x?`<div class="step ${cls[i]}"><span class="nm">${esc(x.alias)}</span><div class="blk">${x.pts}<small>punts</small></div></div>`:'<div></div>').join('')}</div>`}
+function afterDetail(p){if(!p||p.result==null||S.confettiDone[p.id])return;const pd=document.querySelector(`[data-podium="${CSS.escape(p.id)}"]`);if(!pd)return;S.confettiDone[p.id]=1;const cols=['#5ac5e5','#2a3796','#ffffff','#fcd116','#d8261c'];let s=7;const rnd=()=>(s=s*16807%2147483647)/2147483647;
+  for(let i=0;i<40;i++){const c=document.createElement('i');c.className='conf';c.style.left=(rnd()*100)+'%';c.style.background=cols[i%5];c.style.animationDelay=(rnd()*.8)+'s';c.style.border='1px solid rgba(0,0,0,.1)';pd.appendChild(c)}}
+const pal=i=>['#5ac5e5','#2a3796','#fcd116','#d8261c','#1fa855','#8b6cff','#f08a24','#9aa7c2'][i%8];
+
+/* ---------- create sheet ---------- */
+let F=null;
+function openSheet(){F={type:'choice',q:'',teams:['',''],options:'',unit:'',tol:'',prize:'',deadline:toLocalInput(now()+3*864e5),err:''};drawSheet()}
+function drawSheet(){const host=$('#sheetHost');if(!F){host.innerHTML='';return}const needOpts=F.type==='choice'||F.type==='split';
+  host.innerHTML=`<div class="sheet" id="sheetBg"><div role="dialog" aria-modal="true" aria-labelledby="sh"><form class="form" id="newForm"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h2 id="sh" style="margin:0">Nova porra de la penya</h2><button class="btn ghost small" type="button" data-close>Tancar</button></div>
+  <p class="note" style="margin:0">Les jornades del Sabadell ja hi són. Aquí pots afegir-ne d'altres: el màxim golejador de la temporada, on acabarem, el sopar de Nadal…</p>
+  <div class="seg" role="group" aria-label="Tipus">${Object.entries(TYPES).map(([k,v])=>`<button type="button" data-type="${k}" aria-pressed="${F.type===k}">${v}</button>`).join('')}</div>
+  <label>Pregunta<input data-f="q" maxlength="140" value="${esc(F.q)}" placeholder="En quina posició acabarà el Sabadell?" required></label>
+  ${F.type==='score'?`<div class="row2"><label>Equip local<input data-f="t0" value="${esc(F.teams[0])}"></label><label>Equip visitant<input data-f="t1" value="${esc(F.teams[1])}"></label></div>`:''}
+  ${needOpts?`<label>Opcions, una per línia<textarea data-f="options">${esc(F.options)}</textarea></label>`:''}
+  ${F.type==='number'?`<div class="row2"><label>Unitat (opcional)<input data-f="unit" value="${esc(F.unit)}" placeholder="gols, posició…"></label><label>Marge per puntuar (opcional)<input data-f="tol" type="number" step="any" value="${esc(F.tol)}"></label></div>`:''}
+  <div class="row2"><label>Tanca les apostes<input data-f="deadline" type="datetime-local" value="${esc(F.deadline)}" required></label><label>Premi (opcional)<input data-f="prize" maxlength="80" value="${esc(F.prize)}" placeholder="Un vermut a la penya"></label></div>
+  <div class="status err">${esc(F.err)}</div><button class="btn" type="submit">Crear la porra</button></form></div></div>`}
+async function createPorra(){
+  F.err='';const q=F.q.trim();if(!q){F.err='Escriu la pregunta.';return drawSheet()}
+  const dl=new Date(F.deadline).getTime();if(!dl||dl<=now()){F.err='El tancament ha de ser en el futur.';return drawSheet()}
+  const doc={q,type:F.type,deadline:dl,prize:F.prize.trim(),creator:S.me||null,createdAt:now(),result:null};
+  if(F.type==='score')doc.teams=[F.teams[0].trim()||'Local',F.teams[1].trim()||'Visitant'];
+  if(F.type==='choice'||F.type==='split'){const o=F.options.split('\n').map(s=>s.trim()).filter(Boolean).slice(0,8);if(o.length<2){F.err='Calen almenys dues opcions.';return drawSheet()}doc.options=o}
+  if(F.type==='number'){doc.unit=F.unit.trim();doc.tol=F.tol===''?0:Math.abs(+F.tol)}
+  if(!S.db){F.err='No hi ha connexió amb les dades.';return drawSheet()}
+  const id='x'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+  try{await S.db.collection('porres').doc(id).set(doc);F=null;drawSheet();location.hash='p-'+id}catch(e){F.err=e&&e.code==='invalid_argument'?'No tens permís per crear porres aquí.':'No s\'ha pogut desar. Torna-ho a provar.';drawSheet()}}
+
+/* ---------- events ---------- */
+const goHome=()=>{history.pushState('',document.title,location.pathname+location.search);window.scrollTo(0,0);render()};
+document.addEventListener('click',async e=>{
+  if(e.target.id==='sheetBg'){F=null;return drawSheet()}
+  const t=e.target.closest('button');if(!t)return;
+  if(t.id==='juntaBtn')return S.admin?S.juntaOut&&S.juntaOut():S.juntaIn&&S.juntaIn();
+  if(t.id==='seedBtn')return seedCalendar();
+  if(t.dataset.tab){S.tab=t.dataset.tab;return render()}
+  if(t.id==='newBtn')return openSheet();
+  if(t.hasAttribute('data-close')){F=null;return drawSheet()}
+  if(t.dataset.type){F.type=t.dataset.type;return drawSheet()}
+  if(t.dataset.openj){location.hash='j-'+t.dataset.openj;return}
+  if(t.dataset.openp){location.hash='p-'+t.dataset.openp;return}
+  if(t.dataset.go==='home')return goHome();
+  const p=t.dataset.pid&&S.porres.find(x=>x.id===t.dataset.pid);if(!p)return;
+  const bk='bet_'+p.id,rk='res_'+p.id;
+  if(t.dataset.step){const d=S.drafts[bk];d[t.dataset.step]=Math.max(0,Math.min(20,d[t.dataset.step]+(+t.dataset.d)));return render()}
+  if(t.dataset.pick!=null&&t.dataset.pick!==''){S.drafts[bk]=+t.dataset.pick;return render()}
+  if(t.dataset.split){const d=S.drafts[bk],i=+t.dataset.split;const sum=d.reduce((a,b)=>a+b,0);if(+t.dataset.d>0&&sum>=100)return;d[i]=Math.max(0,Math.min(100,d[i]+(+t.dataset.d)));return render()}
+  if(t.dataset.rstep){const d=S.drafts[rk];d[t.dataset.rstep]=Math.max(0,Math.min(30,d[t.dataset.rstep]+(+t.dataset.d)));return render()}
+  if(t.dataset.rpick!=null&&t.dataset.rpick!==''){S.drafts[rk]=+t.dataset.rpick;return render()}
+  if(t.dataset.save)return saveBet(p);
+  if(t.dataset.resolve)return resolve(p);
+  if(t.dataset.setko){const k='ko_'+p.id;const v=new Date(S.drafts[k]||'').getTime();if(!v){S.status[k]='Posa el dia i l\'hora del partit.';return render()}try{await S.db.doc('porres/'+p.id).update({kickoff:v,deadline:v-5*60000});S.status[k]='';delete S.drafts[k]}catch(err){S.status[k]='No s\'ha pogut desar.';render()}return}
+  if(t.dataset.setdl){const k='dl_'+p.id;const v=new Date(S.drafts[k]??toLocalInput(p.deadline)).getTime();if(!v){S.status[k]='Data no vàlida.';return render()}try{await S.db.doc('porres/'+p.id).update({deadline:v});S.status[k]='';delete S.drafts[k]}catch(err){S.status[k]='No s\'ha pogut canviar.';render()}return}
+  if(t.dataset.unresolve){try{await S.db.doc('porres/'+p.id).update({result:null});delete S.drafts[rk]}catch(err){}return}
+  if(t.dataset.del){if(S.delArm!==p.id){S.delArm=p.id;return render()}try{await S.db.doc('porres/'+p.id).delete();S.delArm=null;goHome()}catch(err){}}
+});
+document.addEventListener('input',e=>{const el=e.target;
+  if(el.dataset.f&&F){const f=el.dataset.f;if(f==='t0')F.teams[0]=el.value;else if(f==='t1')F.teams[1]=el.value;else F[f]=el.value;return}
+  if(el.dataset.k)S.drafts[el.dataset.k]=el.value});
+document.addEventListener('submit',async e=>{e.preventDefault();
+  if(e.target.id==='newForm')return createPorra();
+  if(e.target.id==='aliasForm'){const a=(S.drafts.alias||'').trim();if(!a){S.status.alias='Escriu el teu nom.';return render()}
+    try{await S.db.doc('jugadors/'+S.me).set({alias:a.slice(0,24),bets:{}});S.status.alias=''}catch(err){S.status.alias='No s\'ha pogut desar. Potser només tens permís per mirar.'}render()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&F){F=null;drawSheet()}});
+addEventListener('hashchange',()=>{window.scrollTo(0,0);render()});
+
+async function saveBet(p){const k='bet_'+p.id;let d=S.drafts[k];
+  if(now()>=p.deadline){S.status[k]={t:'Aquesta porra ja ha tancat.'};return render()}
+  if(p.type==='choice'&&d==null){S.status[k]={t:'Tria una opció.'};return render()}
+  if(p.type==='number'){if(d===''||isNaN(+d)){S.status[k]={t:'Escriu un número.'};return render()}d=+d}
+  if(p.type==='split'&&d.reduce((a,b)=>a+b,0)!==100){S.status[k]={t:'Has de repartir exactament 100 punts.'};return render()}
+  try{await S.db.doc('jugadors/'+S.me).update({['bets.'+p.id]:{pick:d,at:now()},last:p.id});S.status[k]={t:'Aposta desada.',ok:1};delete S.drafts[k]}catch(err){S.status[k]={t:err&&err.code==='permission-denied'?'Aquesta porra ja està tancada.':'No s\'ha pogut desar. Torna-ho a provar.'}}render()}
+async function resolve(p){const k='res_'+p.id;let d=S.drafts[k];
+  if(p.type==='number'){if(d===''||isNaN(+d)){S.status[k]='Escriu el resultat.';return render()}d=+d}
+  if((p.type==='choice'||p.type==='split')&&d==null){S.status[k]='Tria l\'opció correcta.';return render()}
+  try{await S.db.doc('porres/'+p.id).update({result:d,resolvedAt:now()});S.status[k]=''}catch(err){S.status[k]='No s\'ha pogut desar.';render()}}
+
+async function seedCalendar(){if(!S.admin||S.seeding)return;S.seeding=true;S.status.seed='';render();
+  try{for(const [id,d] of SEED){await S.db.doc('porres/'+id).set(d)}}catch(e){S.status.seed='No s\'ha pogut carregar: '+(e&&e.code||'error');}S.seeding=false;render()}
+
+/* ---------- boot ---------- */
+render();
+setInterval(safeRender,15000);
+function adapter(F,fs){const ref=p=>F.doc(fs,p);const dr=p=>({set:d=>F.setDoc(ref(p),d),update:d=>F.updateDoc(ref(p),d),delete:()=>F.deleteDoc(ref(p))});
+  return {doc:dr,collection:c=>({doc:id=>dr(c+'/'+id),onSnapshot:(n,e)=>F.onSnapshot(F.collection(fs,c),{includeMetadataChanges:false},s=>n({docs:s.docs.map(d=>({id:d.id,data:()=>d.data()})),metadata:{fromCache:s.metadata.fromCache}}),e)})}}
+function subscribe(db,timer){
+  db.collection('porres').onSnapshot(s=>{S.porres=s.docs.map(d=>({id:d.id,...d.data()}));S.loadedP=true;clearTimeout(timer);safeRender()},()=>{clearTimeout(timer);S.loadedP=true;safeRender()});
+  db.collection('jugadors').onSnapshot(s=>{const j={};s.docs.forEach(d=>j[d.id]=d.data());S.jug=j;S.confirmedJ=true;safeRender()},()=>{safeRender()})}
+(async()=>{
+  const timer=setTimeout(()=>{S.slow=true;safeRender()},10000);
+  if(window.__TEST){const T=window.__TEST;S.db=T.db;S.me=T.uid;S.admin=!!T.admin;subscribe(S.db,timer);return}
+  try{
+    const [A0,A,F]=await Promise.all([import(FB+'firebase-app.js'),import(FB+'firebase-auth.js'),import(FB+'firebase-firestore.js')]);
+    const app=A0.initializeApp(FIREBASE_CONFIG);const auth=A.getAuth(app);const fs=F.getFirestore(app);
+    S.db=adapter(F,fs);let subscribed=false;
+    const apply=async u=>{S.me=u.uid;S.admin=!!u.email&&u.email.toLowerCase()===ADMIN_EMAIL.toLowerCase();if(!subscribed){subscribed=true;subscribe(S.db,timer)}safeRender()};
+    A.onAuthStateChanged(auth,u=>{if(!u){A.signInAnonymously(auth).catch(()=>{S.offline=true;render()});return}apply(u)});
+    const prov=new A.GoogleAuthProvider();
+    S.juntaIn=async()=>{S.juntaMsg='';try{const cu=auth.currentUser;
+        if(cu&&cu.isAnonymous){try{await A.linkWithPopup(cu,prov)}catch(e){if(e.code==='auth/credential-already-in-use'||e.code==='auth/email-already-in-use')await A.signInWithPopup(auth,prov);else throw e}}
+        else await A.signInWithPopup(auth,prov);
+        await auth.currentUser.getIdToken(true);await apply(auth.currentUser);
+        if(!S.admin)S.juntaMsg='Aquest compte no és el de la junta.';}
+      catch(e){S.juntaMsg=e&&e.code==='auth/popup-blocked'?'El navegador ha bloquejat la finestra. Obre la porra al Safari o al Chrome.':'No s\'ha pogut entrar: '+(e&&e.code||'error')}
+      render()};
+    S.juntaOut=async()=>{await A.signOut(auth);S.admin=false;S.juntaMsg='Has sortit de la junta.';render()};
+  }catch(e){clearTimeout(timer);S.offline=true;render()}
+})();
+}
+</script>
+
+</body>
+</html>
