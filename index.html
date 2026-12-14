@@ -504,7 +504,7 @@ async function resolve(p){const k='res_'+p.id;let d=S.drafts[k];
   try{await S.db.doc('porres/'+p.id).update({result:d,resolvedAt:now()});S.status[k]=''}catch(err){S.status[k]='No s\'ha pogut desar.';render()}}
 
 async function seedCalendar(){if(!S.admin||S.seeding)return;S.seeding=true;S.status.seed='';render();
-  try{for(const [id,d] of SEED){await S.db.doc('porres/'+id).set(d)}}catch(e){S.status.seed='No s\'ha pogut carregar ('+(e&&e.code||'error')+'). Compte: '+(S.email||'cap')+'.';}S.seeding=false;render()}
+  try{for(const [id,d0] of SEED){const {colors,...d}=d0;await S.db.doc('porres/'+id).set(d)}}catch(e){S.status.seed='No s\'ha pogut carregar ('+(e&&e.code||'error')+'). Compte: '+(S.email||'cap')+'.';}S.seeding=false;render()}
 
 /* ---------- boot ---------- */
 render();
