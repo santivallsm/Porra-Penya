@@ -355,7 +355,7 @@ function heroCard(J){const m=J.main;const st=stateOf(m);const mb=myBet(m);const 
   ${st==='open'?`<div class="cdl" style="text-align:center"><span class="lock">${LOCK}${m.kickoff?'Es tanca 5 minuts abans del partit':'Es tanca '+esc(fmtShort(m.deadline))} · queden ${esc(left(m.deadline))}</span></div>`:''}
   ${modelBar(m.model)}
   ${S.admin&&st==='open'&&!m.kickoff?kickForm(m,'Junta: hora del partit (tanca 5 min abans)'):''}
-  <div class="actions"><a class="btn wa" href="${esc(waLink(inviteText(J)))}" target="_blank" rel="noopener">Enviar al grup de WhatsApp</a><button class="btn white" type="button" data-openj="${J.j}">Veure qui hi ha apostat</button></div>
+  <div class="actions">${S.admin?`<a class="btn wa" href="${esc(waLink(inviteText(J)))}" target="_blank" rel="noopener">Enviar al grup de WhatsApp</a>`:''}<button class="btn white" type="button" data-openj="${J.j}">Veure qui hi ha apostat</button></div>
   </div></article>`}
 function rowJ(J){const m=J.main;const home=isSab(m);const mine=J.ps.every(p=>myBet(p));
   let rt;if(J.st==='done'){const js=jornadaScores(J.j);const my=S.me&&js[S.me];rt=`${m.result?m.result.a+' – '+m.result.b:''}<small>${my!=null&&my!==false&&S.me in js?my+' punts teus':'resolta'}</small>`}
@@ -376,7 +376,7 @@ function jornadaView(J){const m=J.main;
   let h=backBtn()+`<div class="dhead"><div class="meta"><span class="pill ${J.st==='open'?'p-open':J.st==='done'?'p-done':'p-closed'}">${J.st==='open'?'Oberta':J.st==='done'?'Resolta':'Tancada'}</span><span>Jornada ${J.j}</span><span>· ${esc(m.when)}</span><span>· ${m.kickoff?'comença '+esc(fmtDate(m.kickoff)):'hora per confirmar'}</span></div>
   <div class="match" style="max-width:560px">${'<div class="side">'+kit(m.home,'md')+'<span>'+esc(m.teams[0])+'</span></div>'}<span class="vs">${m.result?esc(m.result.a+' – '+m.result.b):'vs'}</span>${'<div class="side">'+kit(m.away,'md')+'<span>'+esc(m.teams[1])+'</span></div>'}</div>
   ${m.result==null?`<div style="max-width:560px">${modelBar(m.model)}</div>`:''}
-  <div class="actions">${J.st==='done'?`<a class="btn wa" href="${esc(waLink(resultText(J)))}" target="_blank" rel="noopener">Enviar resultats al grup</a>`:J.st==='open'?`<a class="btn wa" href="${esc(waLink(inviteText(J)))}" target="_blank" rel="noopener">Enviar la jornada al grup</a>`:''}</div></div>`;
+  <div class="actions">${!S.admin?'':J.st==='done'?`<a class="btn wa" href="${esc(waLink(resultText(J)))}" target="_blank" rel="noopener">Enviar resultats al grup</a>`:J.st==='open'?`<a class="btn wa" href="${esc(waLink(inviteText(J)))}" target="_blank" rel="noopener">Enviar la jornada al grup</a>`:''}</div></div>`;
   if(J.st==='closed')h+=`<div class="lockbar">${LOCK}<div><b>Apostes tancades</b><div style="font-size:14px;opacity:.85">Es van tancar 5 minuts abans del partit. Ara toca esperar el resultat.</div></div></div>`;
   J.ps.forEach(p=>{h+=`<section class="block"><h2>${p.type==='score'?'El marcador':esc(p.q)}</h2>${porraBody(p)}</section>`});
   return h}
