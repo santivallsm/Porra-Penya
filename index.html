@@ -202,6 +202,8 @@ td.n{text-align:right;font-weight:700;font-variant-numeric:tabular-nums;white-sp
 .hero .btn.go{background:#2a3796;color:#fff;font-size:19px;padding:14px 30px}
 .mister{position:fixed;left:50%;bottom:0;width:min(78vw,360px);z-index:60;pointer-events:none;transform:translate(-50%,105%);animation:mister 2.6s cubic-bezier(.3,1.35,.5,1) forwards}
 .mister img{display:block;width:100%;height:auto;filter:drop-shadow(0 -6px 18px rgba(10,37,71,.35))}
+.mister .wink{position:absolute;left:0;top:0;filter:none;opacity:0;animation:wink 2.6s linear forwards}
+@keyframes wink{0%,40%{opacity:0}42%,58%{opacity:1}60%,100%{opacity:0}}
 .mister .bubble{position:absolute;z-index:2;right:-6%;top:-12%;background:#fff;color:#2a3796;font:900 clamp(16px,4.5vw,22px)/1.1 Rubik,sans-serif;padding:10px 14px;border-radius:16px;border:3px solid #2a3796;box-shadow:0 6px 16px rgba(0,0,0,.2);transform:rotate(6deg);white-space:nowrap}
 .mister .bubble::after{content:"";position:absolute;left:14px;bottom:-12px;border:9px solid transparent;border-top-color:#2a3796;border-bottom:0}
 @keyframes mister{0%{transform:translate(-50%,105%)}22%{transform:translate(-50%,0)}78%{transform:translate(-50%,0)}100%{transform:translate(-50%,108%)}}
@@ -255,7 +257,7 @@ select{color:var(--ink)}
 
 <script>
 {
-const APP_VERSION='2026-12-19-mister';
+const APP_VERSION='2026-12-19-ullet';
 const APP_URL='https://santivallsm.github.io/Porra-Penya/';
 /* ====== CONFIGURACIÓ: s'omple amb les dades del projecte de Firebase ====== */
 const FIREBASE_CONFIG={apiKey:"AIzaSyCvc63gNAZjCuS3ADhZvTs1ofFSFYeE9EI",authDomain:"porra-penya.firebaseapp.com",projectId:"porra-penya",storageBucket:"porra-penya.firebasestorage.app",messagingSenderId:"919912670741",appId:"1:919912670741:web:b31e6dffba40498a9cd01c"};
@@ -556,8 +558,9 @@ function okSound(){if(!AC)return;try{const t0=AC.currentTime+0.03;
   note(523.25,0,.22,.5);note(659.25,.09,.22,.5);note(783.99,.18,.24,.6);note(1046.5,.30,.26,1.1);note(1318.5,.30,.10,1.0)}catch(e){}}
 function coinFx(){okSound();if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   const old=document.querySelector('.mister');if(old)old.remove();
-  const w=document.createElement('div');w.className='mister';w.setAttribute('aria-hidden','true');w.innerHTML='<span class="bubble">Aposta desada!</span><img src="mister.webp" alt="">';
-  w.addEventListener('animationend',e=>{if(e.target===w)w.remove()});document.body.appendChild(w)}
+  const w=document.createElement('div');w.className='mister';w.setAttribute('aria-hidden','true');w.innerHTML='<span class="bubble">Aposta desada!</span><img src="mister.webp" alt=""><img class="wink" src="mister-ullet.webp" alt="">';
+  w.addEventListener('animationend',e=>{if(e.target===w)w.remove()});
+  const pre=new Image();pre.src='mister-ullet.webp';document.body.appendChild(w)}
 async function saveBet(p,rect){const k='bet_'+p.id;let d=S.drafts[k];
   if(now()>=p.deadline){S.status[k]={t:'Aquesta porra ja ha tancat.'};return render()}
   if(p.type==='choice'&&d==null){S.status[k]={t:'Tria una opció.'};return render()}
