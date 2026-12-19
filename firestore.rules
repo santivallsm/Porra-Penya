@@ -36,7 +36,7 @@ service cloud.firestore {
     // PIN personal de cada soci: ningú el pot llegir, ni la junta
     match /claus/{pid} {
       allow read: if false;
-      allow create, update: if isOwner(pid)
+      allow create, update: if (isAdmin() || isOwner(pid))
         && request.resource.data.keys().hasOnly(['pin'])
         && request.resource.data.pin is string
         && request.resource.data.pin.matches('^[0-9]{4,8}$');
