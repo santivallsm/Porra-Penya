@@ -16,6 +16,8 @@ const SLUG = {
   AND: 'fc-andorra', CEU: 'ad-ceuta-fc',
 };
 const SEASON = 'temporada-2026-2027-laliga-hypermotion';
+// Adreces oficials dels partits del Sabadell a laliga.com (no sempre coincideixen amb el nom del club)
+const MATCH = {20:'girona-fc-ce-sabadell-20',21:'ce-sabadell-real-valladolid-cf-21',22:'cordoba-cf-ce-sabadell-22',23:'ce-sabadell-ad-ceuta-fc-23',24:'granada-cf-ce-sabadell-24',25:'ce-sabadell-burgos-cf-25',26:'real-oviedo-ce-sabadell-26',27:'ce-sabadell-cd-eldense-27',28:'ud-las-palmas-ce-sabadell-28',29:'ce-sabadell-albacete-bp-29',30:'cd-tenerife-ce-sabadell-30',31:'ce-sabadell-rc-celta-fortuna-31',32:'ce-sabadell-rcd-mallorca-32',33:'real-valladolid-cf-ce-sabadell-33',34:'ce-sabadell-cd-leganes-34',35:'ce-sabadell-real-sporting-35',36:'sd-eibar-ce-sabadell-36',37:'ce-sabadell-girona-fc-37',38:'ud-almeria-ce-sabadell-38',39:'fc-andorra-ce-sabadell-39',40:'ce-sabadell-cadiz-cf-40',41:'r-sociedad-b-ce-sabadell-41',42:'ce-sabadell-cd-castellon-42',19:'ce-sabadell-ud-las-palmas-19'};
 const MIN = 60 * 1000, DAY = 24 * 60 * MIN;
 const WAIT_AFTER_END = 15 * MIN;
 const LOCK_BEFORE = 5 * MIN;
@@ -23,7 +25,7 @@ const now = Date.now();
 const DRY = process.env.DRY_RUN === '1';
 
 async function laliga(p) {
-  const url = `https://www.laliga.com/partido/${SEASON}-${SLUG[p.home]}-${SLUG[p.away]}-${p.j}`;
+  const url = `https://www.laliga.com/partido/${SEASON}-${MATCH[p.j] || `${SLUG[p.home]}-${SLUG[p.away]}-${p.j}`}`;
   const res = await fetch(url, { headers: {
     'user-agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36',
     'accept-language': 'es-ES,es;q=0.9,ca;q=0.8',
@@ -53,7 +55,16 @@ for (const p of todo) {
     const m = await laliga(p);
     const kickoff = Date.parse(m.date || m.time);
     const upd = {};
-    if (Number.isFinite(kickoff) && kickoff !== p.kickoff && (m.status === 'PreMatch' || !p.kickoff)) {
+    // LALIGA posa 00:00 UTC quan encara no ha fixat l'hora: aleshores no la fem servir
+    const provisional = /T00:00:00/.test(m.date || m.time || '');
+    if (provisional && p.kickoffSource === 'laliga' && p.kickoff === kickoff) {
+      upd.kickoff = admin.firestore.FieldValue.delete();
+      upd.kickoffSource = admin.firestore.FieldValue.delete();
+      upd.deadline = kickoff - 2 * DAY + 20 * 60 * MIN; // divendres a les 20 h, provisional
+      console.log(`J${p.j}: hora encara per confirmar`);
+    } else if (provisional) {
+      console.log(`J${p.j}: hora encara per confirmar`);
+    } else if (Number.isFinite(kickoff) && kickoff !== p.kickoff && (m.status === 'PreMatch' || !p.kickoff)) {
       upd.kickoff = kickoff;
       upd.deadline = kickoff - LOCK_BEFORE;
       upd.kickoffSource = 'laliga';
