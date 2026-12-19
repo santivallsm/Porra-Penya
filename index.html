@@ -168,6 +168,11 @@ td.n{text-align:right;font-weight:700;font-variant-numeric:tabular-nums;white-sp
 .podium{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:end;gap:8px;height:230px;padding-top:10px;overflow:hidden}
 .step{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px;text-align:center}
 .step .nm{font-weight:700;font-size:15px;overflow-wrap:anywhere;line-height:1.15}
+.podlist{display:grid;gap:10px;margin-top:14px}
+.pl{border-radius:14px;padding:12px;background:var(--card);border:1.5px solid var(--line)}
+.pl1{border:2px solid var(--yel);background:color-mix(in srgb,var(--yel) 14%,var(--card))}
+.plh{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px;font-size:15px}
+.plh span{color:var(--muted);font-size:14px;font-weight:600}
 .step .blk{width:100%;border-radius:12px 12px 0 0;background:var(--sky);color:var(--skyInk);display:flex;flex-direction:column;align-items:center;padding-top:10px;font:900 32px/1 Rubik}
 .step .blk small{font:600 13px Rubik;opacity:.85}
 .step.g1 .blk{background:var(--yel);color:var(--yelInk);height:150px;box-shadow:inset 0 -10px 0 var(--red)}.step.g2 .blk{height:110px}.step.g3 .blk{height:80px;background:var(--skySoft);color:var(--ink)}
@@ -298,10 +303,10 @@ const kickShort=p=>p.kickoff?fmtShort(p.kickoff):'hora per confirmar';
 function kickForm(p,label){const k='ko_'+p.id;const dv=S.drafts[k]??(p.kickoff?toLocalInput(p.kickoff):'');return `<div class="kickform"><label>${label||'Hora del partit'}<input type="datetime-local" data-k="${esc(k)}" value="${esc(dv)}"></label><button class="btn small" type="button" data-pid="${esc(p.id)}" data-setko="1">Desar l'hora</button><div class="status err" style="grid-column:1/-1;min-height:0">${esc(S.status[k]||'')}</div></div>`}
 const waLink=t=>'https://wa.me/?text='+encodeURIComponent(t);
 function inviteText(J){const m=J.main;const dl=fmtShort(m.deadline);return `⚽ Porra de la Penya · Jornada ${J.j}\n${m.teams[0]} – ${m.teams[1]} (${m.when})\nEndevina el marcador del Sabadell.${m.kickoff?' Comença '+fmtShort(m.kickoff)+'. Les apostes es tanquen 5 minuts abans.':' Tens fins '+dl+'.'}${APP_URL?'\n👉 '+APP_URL+'#j-'+J.j:''}`}
-function resultText(J){const m=J.main;const js=jornadaScores(J.j);const top=Object.entries(js).sort((a,b)=>b[1]-a[1]).slice(0,3);const st=standings().slice(0,5);
+function resultText(J){const m=J.main;const js=jornadaScores(J.j);const top=podiumGroups(Object.entries(js).map(([u,v])=>({alias:alias(u),pts:v})).sort((a,b)=>b.pts-a.pts));const st=standings().slice(0,5);
   let t=`🏆 Porra de la Penya · Jornada ${J.j}\n${m.teams[0]} ${m.result?m.result.a+'-'+m.result.b:''} ${m.teams[1]}`;
   const g=J.ps.find(p=>p.type==='choice'&&p.result!=null);if(g)t+=`\nPrimer gol del Sabadell: ${g.options[g.result]}`;
-  if(top.length)t+=`\n\nLa jornada: ${top.map(([u,v],i)=>`${i+1}. ${alias(u)} (${v})`).join(' · ')}`;
+  if(top.length)t+=`\n\n${top.map((x,i)=>`${['🥇','🥈','🥉'][i]} ${x.pts} punts: ${x.who.join(', ')}`).join('\n')}`;
   if(st.length)t+=`\nClassificació: ${st.map((x,i)=>`${i+1}. ${alias(x.uid)} ${x.pts}`).join(' · ')}`;
   return t+(APP_URL?'\n'+APP_URL:'')}
 
@@ -424,8 +429,11 @@ function dist(p){
   return ''}
 function picksTable(p,sc){const bs=betsFor(p);if(!bs.length)return '';const rows=bs.map(b=>({...b,s:sc?sc[b.uid]:null})).sort((a,b)=>sc?(b.s.pts-a.s.pts):a.alias.localeCompare(b.alias));
   return `<div class="scroll" style="margin-top:16px"><table><thead><tr><th>Qui</th><th>Aposta</th>${sc?'<th style="text-align:right">Punts</th>':''}</tr></thead><tbody>${rows.map(b=>`<tr><td><b>${esc(b.alias)}</b>${b.s&&b.s.exact?' <span class="bdg gold">Endeví</span>':''}${b.s&&b.s.contra?' <span class="bdg">Contracorrent</span>':''}</td><td>${esc(fmtPick(p,b.pick))}</td>${sc?`<td class="n">${b.s.pts}</td>`:''}</tr>`).join('')}</tbody></table></div>`}
-function podium(top,pid){if(!top.length)return '';const t=[top[1],top[0],top[2]],cls=['g2','g1','g3'];
-  return `<div class="podium" data-podium="${esc(pid)}">${t.map((x,i)=>x?`<div class="step ${cls[i]}"><span class="nm">${esc(x.alias)}</span><div class="blk">${x.pts}<small>punts</small></div></div>`:'<div></div>').join('')}</div>`}
+function podiumGroups(top){const g=[];top.filter(x=>x.pts>0).forEach(x=>{const last=g[g.length-1];if(last&&last.pts===x.pts)last.who.push(x.alias);else if(g.length<3)g.push({pts:x.pts,who:[x.alias]})});g.forEach(x=>x.who.sort((a,b)=>a.localeCompare(b,'ca')));return g}
+function podium(top,pid){const g=podiumGroups(top);if(!g.length)return '<p class="note">Ningú ha puntuat en aquesta porra.</p>';const t=[g[1],g[0],g[2]],cls=['g2','g1','g3'],pos=['2n','1r','3r'];
+  const n=x=>x.who.length===1?esc(x.who[0]):x.who.length+' penyistes';
+  return `<div class="podium" data-podium="${esc(pid)}">${t.map((x,i)=>x?`<div class="step ${cls[i]}"><span class="nm">${n(x)}</span><div class="blk">${x.pts}<small>punts</small></div></div>`:'<div></div>').join('')}</div>
+  <div class="podlist">${g.map((x,i)=>`<div class="pl pl${i+1}"><div class="plh"><b>${['1r','2n','3r'][i]} lloc · ${x.pts} punts</b><span>${x.who.length} ${x.who.length===1?'penyista':'penyistes'}</span></div><div class="who-bet">${x.who.map(w=>`<span>${esc(w)}</span>`).join('')}</div></div>`).join('')}</div>`}
 function afterDetail(p){if(!p||p.result==null||S.confettiDone[p.id])return;const pd=document.querySelector(`[data-podium="${CSS.escape(p.id)}"]`);if(!pd)return;S.confettiDone[p.id]=1;const cols=['#5ac5e5','#2a3796','#ffffff','#fcd116','#d8261c'];let s=7;const rnd=()=>(s=s*16807%2147483647)/2147483647;
   for(let i=0;i<40;i++){const c=document.createElement('i');c.className='conf';c.style.left=(rnd()*100)+'%';c.style.background=cols[i%5];c.style.animationDelay=(rnd()*.8)+'s';c.style.border='1px solid rgba(0,0,0,.1)';pd.appendChild(c)}}
 const pal=i=>['#5ac5e5','#2a3796','#fcd116','#d8261c','#1fa855','#8b6cff','#f08a24','#9aa7c2'][i%8];
