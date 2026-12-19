@@ -253,6 +253,7 @@ select{color:var(--ink)}
 
 <script>
 {
+const APP_VERSION='2026-12-19-coin';
 const APP_URL='https://santivallsm.github.io/Porra-Penya/';
 /* ====== CONFIGURACIÓ: s'omple amb les dades del projecte de Firebase ====== */
 const FIREBASE_CONFIG={apiKey:"AIzaSyCvc63gNAZjCuS3ADhZvTs1ofFSFYeE9EI",authDomain:"porra-penya.firebaseapp.com",projectId:"porra-penya",storageBucket:"porra-penya.firebasestorage.app",messagingSenderId:"919912670741",appId:"1:919912670741:web:b31e6dffba40498a9cd01c"};
@@ -586,6 +587,11 @@ async function seedCalendar(){if(!S.admin||S.seeding)return;S.seeding=true;S.sta
   try{for(const [id,d0] of SEED){const {colors,...d}=d0;await S.db.doc('porres/'+id).set(d)}}catch(e){S.status.seed='No s\'ha pogut carregar ('+(e&&e.code||'error')+'). Compte: '+(S.email||'cap')+'.';}S.seeding=false;render()}
 
 /* ---------- boot ---------- */
+/* La web es posa al dia sola: si GitHub ja publica una versió nova, es recarrega */
+async function checkUpdate(){try{if(location.protocol==='file:')return;const t=await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/APP_VERSION='([^']+)'/);
+  if(m&&m[1]!==APP_VERSION){const a=document.activeElement;if(a&&a.matches&&a.matches('input,textarea,select'))return;location.reload()}}catch(e){}}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkUpdate()});
+setInterval(checkUpdate,5*60*1000);setTimeout(checkUpdate,3000);
 render();
 setInterval(safeRender,15000);
 function adapter(F,fs){const ref=p=>F.doc(fs,p);const dr=p=>({get:()=>F.getDoc(ref(p)).then(d=>({exists:d.exists(),data:()=>d.data()})),set:d=>F.setDoc(ref(p),d),update:d=>F.updateDoc(ref(p),d),delete:()=>F.deleteDoc(ref(p))});
