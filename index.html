@@ -48,6 +48,7 @@ h1{font:900 clamp(30px,5.5vw,46px)/1 Rubik,sans-serif;letter-spacing:-.02em;marg
 .btn:focus-visible,.opt:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.row:focus-visible,.ticket:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
 .btn.white{background:#fff;color:#2a3796}
 .btn.wa{background:#1fa855;color:#fff}
+.btn.green{background:#1fa855;color:#fff;width:100%;white-space:normal;text-align:center}
 .btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
 .btn.danger{background:transparent;color:var(--miss);border:1.5px solid currentColor}
 .btn.small{padding:8px 12px;min-height:38px;font-size:14px}
@@ -351,7 +352,7 @@ function joinForm(){const rec=S.joinMode==='recover';const st=`<div class="statu
     <label>Qui ets?<select data-k="rpid"><option value="">Tria el teu nom…</option>${opts.map(([id,a])=>`<option value="${esc(id)}" ${S.drafts.rpid===id?'selected':''}>${esc(a)}</option>`).join('')}</select></label>${code}${pin}
     <button class="btn go" type="submit">Recuperar el meu compte</button>${st}<button class="linkbtn" type="button" data-joinmode="new">← Sóc nou a la porra</button></form>`}
   return `<form class="form" id="aliasForm"><label>Primer, com et diuen a la penya?<input data-k="alias" maxlength="24" placeholder="El teu nom i cognom" value="${esc(S.drafts.alias??'')}" autocomplete="nickname"></label>${code}${pin}
-  <button class="btn go" type="submit">Entrar a jugar</button>${st}<button class="linkbtn" type="button" data-joinmode="recover">Ja m'hi havia apuntat des d'un altre mòbil o navegador</button></form>`}
+  <button class="btn go" type="submit">Entrar a jugar</button>${st}<button class="btn green" type="button" data-joinmode="recover">Ja m'hi havia apuntat · recuperar el meu compte</button></form>`}
 function pinNudge(){const j=S.me&&S.jug[S.me];if(!j||j.pinSet)return '';
   return `<div class="kickform"><label>Posa't un PIN de 4 xifres per poder entrar des d'un altre mòbil sense perdre res<input data-k="newpin" inputmode="numeric" pattern="[0-9]*" maxlength="8" placeholder="Per exemple: 1903" value="${esc(S.drafts.newpin??'')}" ${CODE_ATTR}></label><button class="btn small" type="button" id="setPin">Desar el PIN</button><div class="status ${S.status.pinOk?'ok':'err'}" style="grid-column:1/-1;min-height:0">${esc(S.status.pin||'')}</div></div>`}
 function modelBar(m,p){if(!m)return '';const w=Math.round(m.w*100),d=Math.round(m.d*100),l=100-w-d;
