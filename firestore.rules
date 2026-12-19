@@ -8,18 +8,23 @@ service cloud.firestore {
         && request.auth.token.email_verified == true;
     }
 
-    // Jornades i porres: tothom les llegeix, només la junta les crea, canvia o resol
+    // És la fitxa d'aquest soci? Pot ser el mateix mòbil o un mòbil nou que l'ha recuperada amb el PIN
+    function isOwner(pid) {
+      return request.auth != null
+        && (request.auth.uid == pid
+          || (exists(/databases/$(database)/documents/reclams/$(request.auth.uid))
+            && get(/databases/$(database)/documents/reclams/$(request.auth.uid)).data.player == pid));
+    }
+
     match /porres/{id} {
       allow read: if true;
       allow write: if isAdmin();
     }
 
-    // Codi de la penya: només la junta el veu i el canvia
     match /config/{doc} {
       allow read, write: if isAdmin();
     }
 
-    // Accés de cada soci: només es pot crear si el codi coincideix amb el de la penya
     match /acces/{uid} {
       allow read: if isAdmin();
       allow create, update: if request.auth != null && request.auth.uid == uid
@@ -28,18 +33,36 @@ service cloud.firestore {
       allow delete: if isAdmin();
     }
 
-    // Una fitxa per soci: nom i apostes
+    // PIN personal de cada soci: ningú el pot llegir, ni la junta
+    match /claus/{pid} {
+      allow read: if false;
+      allow create, update: if isOwner(pid)
+        && request.resource.data.keys().hasOnly(['pin'])
+        && request.resource.data.pin is string
+        && request.resource.data.pin.matches('^[0-9]{4,8}$');
+      allow delete: if isAdmin();
+    }
+
+    // Recuperar el compte des d'un mòbil nou: cal el codi de la penya i el PIN correcte
+    match /reclams/{uid} {
+      allow read: if (request.auth != null && request.auth.uid == uid) || isAdmin();
+      allow create, update: if request.auth != null && request.auth.uid == uid
+        && exists(/databases/$(database)/documents/acces/$(uid))
+        && request.resource.data.keys().hasOnly(['player', 'pin'])
+        && request.resource.data.pin == get(/databases/$(database)/documents/claus/$(request.resource.data.player)).data.pin;
+      allow delete: if (request.auth != null && request.auth.uid == uid) || isAdmin();
+    }
+
     match /jugadors/{uid} {
       allow read: if true;
 
       allow create: if request.auth != null && request.auth.uid == uid
         && (isAdmin() || exists(/databases/$(database)/documents/acces/$(uid)))
-        && request.resource.data.keys().hasOnly(['alias', 'bets'])
+        && request.resource.data.keys().hasOnly(['alias', 'bets', 'pinSet', 'createdAt'])
         && validAlias()
         && request.resource.data.bets.size() == 0;
 
-      allow update: if isAdmin()
-        || (request.auth != null && request.auth.uid == uid && validUpdate());
+      allow update: if isAdmin() || (isOwner(uid) && validUpdate());
 
       allow delete: if isAdmin();
 
@@ -51,13 +74,11 @@ service cloud.firestore {
 
       function validUpdate() {
         let changed = request.resource.data.diff(resource.data).affectedKeys();
-        return changed.hasOnly(['alias', 'bets', 'last'])
+        return changed.hasOnly(['alias', 'bets', 'last', 'pinSet'])
           && validAlias()
           && (!changed.hasAny(['bets']) || betAllowed());
       }
 
-      // Només es pot canviar una aposta cada vegada, i només si la porra encara no ha tancat
-      // (5 minuts abans del partit). El cadenat el posa el servidor, no el mòbil.
       function betAllowed() {
         let porra = request.resource.data.last;
         return request.resource.data.bets.diff(resource.data.bets).affectedKeys().hasOnly([porra])
