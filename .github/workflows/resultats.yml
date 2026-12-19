@@ -12,6 +12,7 @@ concurrency:
 jobs:
   resultats:
     runs-on: ubuntu-latest
+    environment: porra
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
