@@ -257,7 +257,7 @@ select{color:var(--ink)}
 
 <script>
 {
-const APP_VERSION='2026-12-19-ullet';
+const APP_VERSION='2026-12-30-falten';
 const APP_URL='https://santivallsm.github.io/Porra-Penya/';
 /* ====== CONFIGURACIÓ: s'omple amb les dades del projecte de Firebase ====== */
 const FIREBASE_CONFIG={apiKey:"AIzaSyCvc63gNAZjCuS3ADhZvTs1ofFSFYeE9EI",authDomain:"porra-penya.firebaseapp.com",projectId:"porra-penya",storageBucket:"porra-penya.firebasestorage.app",messagingSenderId:"919912670741",appId:"1:919912670741:web:b31e6dffba40498a9cd01c"};
@@ -344,7 +344,7 @@ function render(){
   $('#tabs').hidden=!!(r.j||r.p);
   if(r.j){const J=jornades().find(x=>x.j===r.j);app.innerHTML=J?jornadaView(J):notFound();J&&J.ps.forEach(afterDetail);return}
   if(r.p){const p=S.porres.find(x=>x.id===r.p);app.innerHTML=p?backBtn()+`<div class="dhead">${metaLine(p)}<h2 class="dq">${esc(p.q)}</h2>${p.prize?`<span class="prize">Premi · ${esc(p.prize)}</span>`:''}</div>`+porraBody(p):notFound();p&&afterDetail(p);return}
-  app.innerHTML=`${jornades().some(J=>J.st==='open')?'':aliasBox()}<div class="grid"><section class="porrescol" ${S.tab==='rank'?'hidden':''}>${home()}</section><aside class="rankcol" ${S.tab==='porres'?'hidden':''}>${rankHtml()}${S.admin?juntaPanel()+participantsPanel():''}${howto()}</aside></div>`}
+  app.innerHTML=`${jornades().some(J=>J.st==='open')?'':aliasBox()}<div class="grid"><section class="porrescol" ${S.tab==='rank'?'hidden':''}>${home()}</section><aside class="rankcol" ${S.tab==='porres'?'hidden':''}>${rankHtml()}${S.admin?pendingPanel()+juntaPanel()+participantsPanel():''}${howto()}</aside></div>`}
 const backBtn=()=>`<button class="back" data-go="home" type="button">← Totes les jornades</button>`;
 const notFound=()=>backBtn()+'<p>Aquesta porra ja no existeix.</p>';
 function metaLine(p){const st=stateOf(p);const n=betsFor(p).length;return `<div class="meta"><span class="pill ${st==='open'?'p-open':st==='done'?'p-done':'p-closed'}">${st==='open'?'Oberta':st==='done'?'Resolta':'Tancada'}</span><span>${TYPES[p.type]}</span><span>· tanca ${esc(fmtShort(p.deadline))}</span><span>· ${n} ${n===1?'aposta':'apostes'}</span></div>`}
@@ -576,6 +576,14 @@ function juntaPanel(){const v=S.drafts.pcode??S.pcode??'';
   return `<div class="panel form" style="margin-top:22px;border:2px solid #2a3796"><h2 style="font-size:20px;margin:0">Junta · codi de la penya</h2>
   <p class="note" style="margin:0">${S.pcode?'Codi actual: <b>'+esc(S.pcode)+'</b>. Només el pot veure la junta. Qui ja juga no l\'ha de tornar a posar si el canvies.':S.pcodeLoaded?'<b style="color:var(--miss)">Encara no hi ha codi: ningú nou s\'hi pot apuntar fins que en posis un.</b>':'Carregant…'}</p>
   <div class="row2"><input data-k="pcode" maxlength="40" value="${esc(v)}" placeholder="Per exemple: arlequinat27" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false"><button class="btn" type="button" id="saveCode">Desar el codi</button></div><div class="status ${S.status.pcodeOk?'ok':'err'}">${esc(S.status.pcode||'')}</div></div>`}
+function pendingPanel(){const J=jornades().find(x=>x.st==='open');if(!J)return '';const m=J.main;
+  const all=Object.entries(S.jug).map(([id,j])=>({id,a:j.alias||'',done:!!(j.bets&&j.bets[m.id])}));
+  const miss=all.filter(x=>!x.done).sort((a,b)=>a.a.localeCompare(b.a,'ca'));const n=all.length,d=n-miss.length;
+  const txt=`⚽ Porra de la Penya · Jornada ${J.j}\n${m.teams[0]} – ${m.teams[1]}\n\nEncara no heu fet la porra (${miss.length}):\n${miss.map(x=>'• '+x.a).join('\n')}\n\n🔒 ${m.kickoff?'Es tanca 5 minuts abans del partit ('+fmtShort(m.kickoff)+').':'Es tanca '+fmtShort(m.deadline)+'.'}${APP_URL?'\n👉 '+APP_URL+'#j-'+J.j:''}`;
+  return `<div class="panel form" style="margin-top:22px;border:2px solid #2a3796"><h2 style="font-size:20px;margin:0">Junta · falten per apostar</h2>
+  <p style="margin:0">Jornada ${J.j} · ${esc(m.teams[0])} – ${esc(m.teams[1])}<br><b>${d} de ${n}</b> ja han fet la porra${miss.length?`; en falten <b style="color:var(--miss)">${miss.length}</b>`:'. Ja hi són tots!'}.</p>
+  <div class="stack" style="height:10px"><i style="width:${n?d/n*100:0}%;background:var(--hit)"></i></div>
+  ${miss.length?`<div class="who-bet">${miss.map(x=>`<span>${esc(x.a)}</span>`).join('')}</div><a class="btn wa" href="${esc(waLink(txt))}" target="_blank" rel="noopener">Recordar-ho pel WhatsApp</a>`:''}</div>`}
 function participantsPanel(){const list=Object.entries(S.jug).map(([id,j])=>({id,a:j.alias||'',bets:Object.keys(j.bets||{}).map(k=>{const p=S.porres.find(x=>x.id===k);return p&&p.j?'J'+p.j:k}).sort(),pin:!!j.pinSet,ct:S.ctime&&S.ctime[id]}));
   const g={};list.forEach(x=>{(g[norm(x.a)]=g[norm(x.a)]||[]).push(x)});const dups=Object.values(g).filter(v=>v.length>1);
   const when=x=>x.ct?new Date(x.ct).toLocaleString('ca-ES',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'—';
